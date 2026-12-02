@@ -1,0 +1,74 @@
+{
+  "infrastructure": {
+    "category": "Infrastructure",
+    "time": "5 min read",
+    "title": "How Reliable IT Infrastructure Keeps Businesses Moving",
+    "image": "image/IT%20Infrastructure.jpg",
+    "excerpt": "A practical look at the systems, monitoring, and support processes behind dependable operations.",
+    "paragraphs": [
+      "Reliable IT infrastructure is the quiet foundation of a productive business. When servers, networks, backups, and user devices work together, teams can focus on customers instead of technical interruptions.",
+      "The strongest setup starts with an inventory of devices and business-critical applications. From there, regular monitoring, planned maintenance, and tested backups reduce the risk of downtime and make problems easier to solve.",
+      "A trusted IT partner can help you build the right balance of onsite systems, cloud services, security controls, and responsive support as your business grows."
+    ]
+  },
+  "security": {
+    "category": "Cybersecurity",
+    "time": "6 min read",
+    "title": "Simple Security Habits Every Office Needs",
+    "image": "image/security.jpg",
+    "excerpt": "Protect your people, devices, and business data with a few repeatable security habits.",
+    "paragraphs": [
+      "Security is not only a technical product. It is a daily practice shared by every person who uses company devices, accounts, and data.",
+      "Start with strong unique passwords, multi-factor authentication, timely software updates, and clear access permissions. Team members should also know how to recognize suspicious links, attachments, and urgent payment requests.",
+      "Regular backups, endpoint protection, and short security training sessions turn these habits into a dependable layer of protection for the whole business."
+    ]
+  },
+  "website": {
+    "category": "Digital Growth",
+    "time": "4 min read",
+    "title": "When Your Business Should Invest in a Custom Website",
+    "image": "image/Custom%20Website.jpg",
+    "excerpt": "Understand the signs that a faster, clearer, and more capable website can unlock growth.",
+    "paragraphs": [
+      "A website should do more than display a phone number. It should explain your value, build trust, answer common questions, and make it easy for the right customer to take the next step.",
+      "If your current site is slow, difficult to update, hard to use on mobile, or disconnected from your business goals, a custom rebuild can create measurable improvements.",
+      "The best projects begin with your audience and workflow. Clear content, accessible design, fast performance, and useful integrations make a website a practical growth tool."
+    ]
+  },
+  "network": {
+    "category": "Networking",
+    "time": "5 min read",
+    "title": "Building a Network That Can Grow With You",
+    "image": "image/Networking.jpg",
+    "excerpt": "The fundamentals of a secure, fast network for teams, devices, and cloud services.",
+    "paragraphs": [
+      "A growing business needs a network that can handle more people, devices, locations, and cloud services without becoming fragile.",
+      "Good planning covers wired and wireless coverage, reliable equipment, segmentation, security, and documentation. Monitoring also helps identify congestion or failing hardware before users feel the impact.",
+      "Designing for growth may cost a little more at the beginning, but it avoids repeated disruption and gives your team a stable platform for new tools."
+    ]
+  },
+  "cctv": {
+    "category": "Business Security",
+    "time": "4 min read",
+    "title": "Choosing the Right CCTV Setup for Your Workplace",
+    "image": "image/CCTV.png",
+    "excerpt": "Compare coverage, storage, remote monitoring, and maintenance before you install.",
+    "paragraphs": [
+      "Effective CCTV starts with the questions you need the system to answer: which areas need coverage, how much detail is required, and who needs remote access?",
+      "Camera placement, lighting, storage capacity, network reliability, and privacy all matter. A system should be easy to monitor and maintain, not simply installed and forgotten.",
+      "Professional planning helps you choose the right mix of cameras, recording hardware, alerts, and mobile access for your premises and budget."
+    ]
+  },
+  "app": {
+    "category": "Software",
+    "time": "7 min read",
+    "title": "From Business Idea to Useful Mobile App",
+    "image": "image/Useful%20Mobile%20App.jpg",
+    "excerpt": "A clear path from requirements and design to launch, maintenance, and future improvements.",
+    "paragraphs": [
+      "A useful app begins with a clear problem. Before development starts, define who will use it, what task it improves, and how success will be measured.",
+      "A focused first version can validate the idea quickly. Good product planning then turns feedback into a roadmap for integrations, performance improvements, and new features.",
+      "From interface design to API security and store deployment, an experienced development team can keep the project focused and ready for real-world use."
+    ]
+  }
+}

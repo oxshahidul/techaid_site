@@ -1,0 +1,9 @@
+{
+  "name": "techaid/website",
+  "description": "TechAid Technology IT Services website",
+  "type": "project",
+  "license": "proprietary",
+  "require": {
+    "phpmailer/phpmailer": "^6.9"
+  }
+}

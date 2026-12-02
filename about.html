@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Us - TechAid Technology</title>
+<meta name="description" content="Learn about TechAid Technology - your trusted IT partner for business technology solutions.">
+
+<link rel="icon" type="image/png" href="image/techaid-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+
+<script>
+  tailwind.config = {
+    theme: { extend: {
+      colors: { primary: '#1554A5', 'primary-dark': '#0B2D57', 'primary-light': '#E7EFF8' },
+      fontFamily: { poppins: ['Plus Jakarta Sans', 'sans-serif'], inter: ['Manrope', 'sans-serif'] }
+    }}
+  }
+</script>
+</head>
+<body class="font-inter inner-page">
+
+<!-- ============ NAVBAR ============ -->
+<header id="navbar">
+  <nav class="max-w-7xl mx-auto px-5 lg:px-8 flex items-center justify-between h-20">
+    <a href="./" class="flex items-center">
+      <img src="image/techaid-logo-dark.png" alt="TechAid Technology Logo" class="h-10 md:h-11 logo-default">
+      <img src="image/techaid-logo-light.png" alt="TechAid Technology Logo" class="h-10 md:h-11 logo-light">
+    </a>
+    <div class="hidden lg:flex items-center gap-8">
+      <a href="./" class="nav-link">Home</a>
+      <a href="about" class="nav-link">About</a>
+      <a href="services" class="nav-link">Services</a>
+      <a href="plans" class="nav-link">Plans</a>
+      <a href="blog" class="nav-link">Blog</a>
+      <a href="career" class="nav-link">Career</a>
+      <a href="contact" class="nav-link">Contact</a>
+    </div>
+    <div class="hidden lg:flex items-center gap-4">
+      <a href="contact" class="btn btn-primary !py-3 !px-6 text-sm">Get Service</a>
+    </div>
+    <button id="menu-toggle-btn" class="lg:hidden text-2xl text-primary"><i class="fa-solid fa-bars"></i></button>
+  </nav>
+</header>
+
+<div id="mobile-overlay"></div>
+<div id="mobile-menu" class="px-6 py-6">
+  <div class="flex items-center justify-between mb-8">
+    <img src="image/techaid-logo-dark.png" alt="TechAid Technology Logo" class="h-9 logo-default">
+    <img src="image/techaid-logo-light.png" alt="TechAid Technology Logo" class="h-9 logo-light">
+    <button id="menu-close-btn" class="text-2xl text-gray-500"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+  <a href="./" class="mobile-nav-link">Home</a>
+  <a href="about" class="mobile-nav-link">About</a>
+  <a href="services" class="mobile-nav-link">Services</a>
+  <a href="plans" class="mobile-nav-link">Plans</a>
+  <a href="blog" class="mobile-nav-link">Blog</a>
+  <a href="career" class="mobile-nav-link">Career</a>
+  <a href="contact" class="mobile-nav-link">Contact</a>
+  <a href="contact" class="btn btn-primary w-full mt-6">Get Service</a>
+</div>
+
+<!-- ============ PAGE BANNER ============ -->
+<section class="page-banner page-banner-about text-white py-16">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8 relative z-10 text-center">
+    <h1 class="text-4xl md:text-5xl font-poppins font-bold mb-3">About TechAid Technology</h1>
+    <p class="breadcrumb-item"><a href="./" class="hover:text-white">Home</a> <span class="mx-2">/</span> <span class="breadcrumb-item current">About</span></p>
+  </div>
+</section>
+
+<!-- ============ COMPANY STORY ============ -->
+<section class="py-20 bg-white">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8 grid md:grid-cols-2 gap-12 items-center">
+    <div data-aos="fade-right">
+      <img src="image/computer desk.jpg" alt="Tech team working together on business technology solutions" class="rounded-2xl shadow-lg w-full">
+    </div>
+    <div data-aos="fade-left">
+      <span class="badge-pill">Our Story</span>
+      <h2 class="section-title">Built for Modern Business</h2>
+      <!-- এখানে কোম্পানির গল্প পরিবর্তন করুন -->
+      <p class="text-gray-600 mb-4">TechAid Technology began in 2024 with a clear goal: make dependable, practical technology accessible to growing businesses. We bring together the right expertise, tools, and support to help our clients work smarter from day one.</p>
+      <p class="text-gray-600 mb-6">From IT support and network infrastructure to security systems and digital solutions, we focus on thoughtful implementation and dependable service. Every project is planned around your needs, budget, and long-term growth.</p>
+      <div class="grid grid-cols-2 gap-4">
+        <div class="flex items-center gap-3"><i class="fa-solid fa-circle-check text-primary text-xl"></i><span class="font-medium">Certified Team</span></div>
+        <div class="flex items-center gap-3"><i class="fa-solid fa-circle-check text-primary text-xl"></i><span class="font-medium">24/7 Support</span></div>
+        <div class="flex items-center gap-3"><i class="fa-solid fa-circle-check text-primary text-xl"></i><span class="font-medium">Fast Delivery</span></div>
+        <div class="flex items-center gap-3"><i class="fa-solid fa-circle-check text-primary text-xl"></i><span class="font-medium">Affordable Plans</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MISSION & VISION ============ -->
+<section class="py-20 bg-primary-light">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8 text-center">
+    <span class="badge-pill bg-white">Our Purpose</span>
+    <h2 class="section-title">Mission & Vision</h2>
+    <p class="section-subtitle mx-auto">The values that drive everything we do at TechAid Technology.</p>
+
+    <div class="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+      <div class="card card-color-hover p-8 text-left" data-aos="fade-up">
+        <div class="icon-box mb-5"><i class="fa-solid fa-bullseye"></i></div>
+        <h3 class="text-xl mb-3">Our Mission</h3>
+        <p class="text-gray-600">To empower businesses with reliable, secure, and affordable IT solutions — delivered with speed, expertise, and care.</p>
+      </div>
+      <div class="card card-color-hover p-8 text-left" data-aos="fade-up" data-aos-delay="100">
+        <div class="icon-box mb-5"><i class="fa-solid fa-eye"></i></div>
+        <h3 class="text-xl mb-3">Our Vision</h3>
+        <p class="text-gray-600">To become the most trusted IT partner for businesses in Bangladesh and beyond — known for quality, innovation, and integrity.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHY WORK WITH US ============ -->
+<section class="py-20 bg-white">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8 text-center">
+    <span class="badge-pill">Why Us</span>
+    <h2 class="section-title">Why Work With TechAid Technology</h2>
+    <p class="section-subtitle mx-auto">We don't just fix IT problems — we build long-term technology partnerships.</p>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="card card-color-hover p-7" data-aos="fade-up">
+        <div class="icon-box mb-4"><i class="fa-solid fa-user-tie"></i></div>
+        <h3 class="text-lg mb-2">Expert Team</h3>
+        <p class="text-gray-500 text-sm">Certified engineers with hands-on experience across all IT domains.</p>
+      </div>
+      <div class="card card-color-hover p-7" data-aos="fade-up" data-aos-delay="100">
+        <div class="icon-box mb-4"><i class="fa-solid fa-clock"></i></div>
+        <h3 class="text-lg mb-2">On-Time Delivery</h3>
+        <p class="text-gray-500 text-sm">We respect your deadlines and always deliver on schedule.</p>
+      </div>
+      <div class="card card-color-hover p-7" data-aos="fade-up" data-aos-delay="200">
+        <div class="icon-box mb-4"><i class="fa-solid fa-shield-halved"></i></div>
+        <h3 class="text-lg mb-2">Secure Solutions</h3>
+        <p class="text-gray-500 text-sm">Security-first approach in every project we deliver.</p>
+      </div>
+      <div class="card card-color-hover p-7" data-aos="fade-up" data-aos-delay="300">
+        <div class="icon-box mb-4"><i class="fa-solid fa-handshake"></i></div>
+        <h3 class="text-lg mb-2">Client-First</h3>
+        <p class="text-gray-500 text-sm">Your satisfaction is our success — that's our promise.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section class="hero-gradient py-16 text-white">
+  <div class="max-w-5xl mx-auto px-5 lg:px-8 text-center" data-aos="zoom-in">
+    <h2 class="text-3xl md:text-4xl font-poppins font-bold mb-4">Let's work together</h2>
+    <p class="text-white/85 mb-8 max-w-2xl mx-auto">Reach out today and discover how TechAid Technology can transform your business IT.</p>
+    <a href="contact" class="btn btn-white">Contact Us <i class="fa-solid fa-arrow-right"></i></a>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer id="footer" class="pt-16 pb-0">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-10 pb-12">
+    <div>
+      <img src="image/techaid-logo-light.png" alt="TechAid Technology" class="h-10 mb-4 footer-logo">
+      <p class="text-white/75 text-sm mb-5">Your trusted IT partner for complete business technology solutions.</p>
+      <div class="flex gap-3">
+        <a href="https://www.facebook.com/techsheba24" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="https://www.linkedin.com/company/tech-sheba/" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+      </div>
+    </div>
+    <div>
+      <h4 class="footer-title">Quick Links</h4>
+      <ul class="space-y-2 text-sm">
+        <li><a href="./" class="footer-link">Home</a></li>
+        <li><a href="about" class="footer-link">About Us</a></li>
+        <li><a href="services" class="footer-link">Services</a></li>
+        <li><a href="plans" class="footer-link">Plans</a></li>
+        <li><a href="blog" class="footer-link">Blog</a></li>
+        <li><a href="contact" class="footer-link">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="footer-title">Our Services</h4>
+      <ul class="space-y-2 text-sm">
+        <li><a href="services" class="footer-link">IT Support & Helpdesk</a></li>
+        <li><a href="services" class="footer-link">Network Setup</a></li>
+        <li><a href="services" class="footer-link">Server Configuration</a></li>
+        <li><a href="services" class="footer-link">CCTV Installation</a></li>
+        <li><a href="services" class="footer-link">Access Control</a></li>
+        <li><a href="services" class="footer-link">Web & App Development</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="footer-title">Contact Info</h4>
+      <ul class="space-y-3 text-sm text-white/75 mb-5">
+        <li><i class="fa-solid fa-location-dot text-primary-light mr-2"></i>House no 33, Road no 5, Nikunja 2, Khilkhet 1229, Dhaka.</li>
+        <li><i class="fa-solid fa-phone text-primary-light mr-2"></i><a href="tel:+8801620903488">+880 1620-903488</a></li>
+        <li><i class="fa-solid fa-envelope text-primary-light mr-2"></i><a href="mailto:contact24.techaid@gmail.com">contact24.techaid@gmail.com</a></li>
+      </ul>
+      <form onsubmit="event.preventDefault(); alert('Subscribed!');" class="flex gap-2">
+        <input type="email" placeholder="Your email" required class="newsletter-input flex-1 px-3 py-2 rounded-lg text-sm outline-none">
+        <button type="submit" class="btn btn-primary !py-2 !px-4 text-sm">Go</button>
+      </form>
+    </div>
+  </div>
+  <div class="footer-bottom py-5">
+    <div class="max-w-7xl mx-auto px-5 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-3 text-sm text-white/70">
+      <p>© 2026 TechAid Technology. All rights reserved.</p>
+      <p>Designed with <i class="fa-solid fa-heart text-red-400"></i> by TechAid Technology Team</p>
+    </div>
+  </div>
+</footer>
+
+<a href="https://wa.me/8801620903488" target="_blank" rel="noopener" id="whatsapp-btn" class="floating-btn" aria-label="WhatsApp">
+  <i class="fa-brands fa-whatsapp"></i>
+</a>
+<button id="back-to-top" class="floating-btn" aria-label="Back to top">
+  <i class="fa-solid fa-arrow-up"></i>
+</button>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script src="js/main.js"></script>
+<script src="/js/cms.js"></script></body>
+</html>

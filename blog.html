@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blog - TechAid Technology</title>
+<meta name="description" content="Technology insights, IT tips, and practical advice from the TechAid Technology team.">
+
+<link rel="icon" type="image/png" href="image/techaid-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script>
+  tailwind.config = {
+    theme: { extend: {
+      colors: { primary: '#1554A5', 'primary-dark': '#0B2D57', 'primary-light': '#E7EFF8' },
+      fontFamily: { poppins: ['Plus Jakarta Sans', 'sans-serif'], inter: ['Manrope', 'sans-serif'] }
+    }}
+  }
+</script>
+</head>
+<body class="font-inter inner-page">
+
+<header id="navbar">
+  <nav class="max-w-7xl mx-auto px-5 lg:px-8 flex items-center justify-between h-20">
+    <a href="./" class="flex items-center">
+      <img src="image/techaid-logo-dark.png" alt="TechAid Technology Logo" class="h-10 md:h-11 logo-default">
+      <img src="image/techaid-logo-light.png" alt="TechAid Technology Logo" class="h-10 md:h-11 logo-light">
+    </a>
+    <div class="hidden lg:flex items-center gap-8">
+      <a href="./" class="nav-link">Home</a>
+      <a href="about" class="nav-link">About</a>
+      <a href="services" class="nav-link">Services</a>
+      <a href="plans" class="nav-link">Plans</a>
+      <a href="blog" class="nav-link">Blog</a>
+      <a href="career" class="nav-link">Career</a>
+      <a href="contact" class="nav-link">Contact</a>
+    </div>
+    <div class="hidden lg:flex items-center gap-4">
+      <a href="contact" class="btn btn-primary !py-3 !px-6 text-sm">Get Service</a>
+    </div>
+    <button id="menu-toggle-btn" class="lg:hidden text-2xl text-primary"><i class="fa-solid fa-bars"></i></button>
+  </nav>
+</header>
+
+<div id="mobile-overlay"></div>
+<div id="mobile-menu" class="px-6 py-6">
+  <div class="flex items-center justify-between mb-8">
+    <div>
+      <img src="image/techaid-logo-dark.png" alt="TechAid Technology Logo" class="h-9 logo-default">
+      <img src="image/techaid-logo-light.png" alt="TechAid Technology Logo" class="h-9 logo-light">
+    </div>
+    <button id="menu-close-btn" class="text-2xl text-gray-500"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+  <a href="./" class="mobile-nav-link">Home</a>
+  <a href="about" class="mobile-nav-link">About</a>
+  <a href="services" class="mobile-nav-link">Services</a>
+  <a href="plans" class="mobile-nav-link">Plans</a>
+  <a href="blog" class="mobile-nav-link">Blog</a>
+  <a href="career" class="mobile-nav-link">Career</a>
+  <a href="contact" class="mobile-nav-link">Contact</a>
+  <a href="contact" class="btn btn-primary w-full mt-6">Get Service</a>
+</div>
+
+<section class="page-banner page-banner-blog text-white py-16">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8 relative z-10 text-center">
+    <h1 class="text-4xl md:text-5xl font-poppins font-bold mb-3">TechAid Technology Blog</h1>
+    <p class="breadcrumb-item"><a href="./" class="hover:text-white">Home</a> <span class="mx-2">/</span> <span class="breadcrumb-item current">Blog</span></p>
+  </div>
+</section>
+
+<section class="py-20 bg-white">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8">
+    <div class="text-center mb-14">
+      <span class="badge-pill">Technology Insights</span>
+      <h2 class="section-title">Ideas for a Smarter Business</h2>
+      <p class="section-subtitle mx-auto">Practical guidance on IT support, security, networks, and digital growth.</p>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-7">
+      <article class="card card-color-hover overflow-hidden" data-aos="fade-up">
+        <img src="image/IT%20Infrastructure.jpg" alt="IT infrastructure server room" class="w-full h-52 object-cover">
+        <div class="p-7">
+          <div class="flex items-center justify-between text-xs text-primary font-semibold mb-3"><span>Infrastructure</span><span class="text-gray-400">5 min read</span></div>
+          <h3 class="text-xl mb-3">How Reliable IT Infrastructure Keeps Businesses Moving</h3>
+          <p class="text-gray-500 text-sm mb-5">A practical look at the systems, monitoring, and support processes behind dependable operations.</p>
+          <a href="blog-post?article=infrastructure" class="text-primary font-semibold text-sm">Read Full Article <i class="fa-solid fa-arrow-right ml-1"></i></a>
+        </div>
+      </article>
+
+      <article class="card card-color-hover overflow-hidden" data-aos="fade-up" data-aos-delay="100">
+        <img src="image/security.jpg" alt="Digital security lock" class="w-full h-52 object-cover">
+        <div class="p-7">
+          <div class="flex items-center justify-between text-xs text-primary font-semibold mb-3"><span>Cybersecurity</span><span class="text-gray-400">6 min read</span></div>
+          <h3 class="text-xl mb-3">Simple Security Habits Every Office Needs</h3>
+          <p class="text-gray-500 text-sm mb-5">Protect your people, devices, and business data with a few repeatable security habits.</p>
+          <a href="blog-post?article=security" class="text-primary font-semibold text-sm">Read Full Article <i class="fa-solid fa-arrow-right ml-1"></i></a>
+        </div>
+      </article>
+
+      <article class="card card-color-hover overflow-hidden" data-aos="fade-up" data-aos-delay="200">
+        <img src="image/Custom%20Website.jpg" alt="Custom website design and development" class="w-full h-52 object-cover">
+        <div class="p-7">
+          <div class="flex items-center justify-between text-xs text-primary font-semibold mb-3"><span>Digital Growth</span><span class="text-gray-400">4 min read</span></div>
+          <h3 class="text-xl mb-3">When Your Business Should Invest in a Custom Website</h3>
+          <p class="text-gray-500 text-sm mb-5">Understand the signs that a faster, clearer, and more capable website can unlock growth.</p>
+          <a href="blog-post?article=website" class="text-primary font-semibold text-sm">Read Full Article <i class="fa-solid fa-arrow-right ml-1"></i></a>
+        </div>
+      </article>
+
+      <article class="card card-color-hover overflow-hidden" data-aos="fade-up">
+        <img src="image/Networking.jpg" alt="Business networking equipment" class="w-full h-52 object-cover">
+        <div class="p-7">
+          <div class="flex items-center justify-between text-xs text-primary font-semibold mb-3"><span>Networking</span><span class="text-gray-400">5 min read</span></div>
+          <h3 class="text-xl mb-3">Building a Network That Can Grow With You</h3>
+          <p class="text-gray-500 text-sm mb-5">The fundamentals of a secure, fast network for teams, devices, and cloud services.</p>
+          <a href="blog-post?article=network" class="text-primary font-semibold text-sm">Read Full Article <i class="fa-solid fa-arrow-right ml-1"></i></a>
+        </div>
+      </article>
+
+      <article class="card card-color-hover overflow-hidden" data-aos="fade-up" data-aos-delay="100">
+        <img src="image/CCTV.png" alt="CCTV security camera system" class="w-full h-52 object-cover">
+        <div class="p-7">
+          <div class="flex items-center justify-between text-xs text-primary font-semibold mb-3"><span>Business Security</span><span class="text-gray-400">4 min read</span></div>
+          <h3 class="text-xl mb-3">Choosing the Right CCTV Setup for Your Workplace</h3>
+          <p class="text-gray-500 text-sm mb-5">Compare coverage, storage, remote monitoring, and maintenance before you install.</p>
+          <a href="blog-post?article=cctv" class="text-primary font-semibold text-sm">Read Full Article <i class="fa-solid fa-arrow-right ml-1"></i></a>
+        </div>
+      </article>
+
+      <article class="card card-color-hover overflow-hidden" data-aos="fade-up" data-aos-delay="200">
+        <img src="image/Useful%20Mobile%20App.jpg" alt="Useful mobile app on a phone" class="w-full h-52 object-cover">
+        <div class="p-7">
+          <div class="flex items-center justify-between text-xs text-primary font-semibold mb-3"><span>Software</span><span class="text-gray-400">7 min read</span></div>
+          <h3 class="text-xl mb-3">From Business Idea to Useful Mobile App</h3>
+          <p class="text-gray-500 text-sm mb-5">A clear path from requirements and design to launch, maintenance, and future improvements.</p>
+          <a href="blog-post?article=app" class="text-primary font-semibold text-sm">Read Full Article <i class="fa-solid fa-arrow-right ml-1"></i></a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="hero-gradient py-16 text-white">
+  <div class="max-w-5xl mx-auto px-5 lg:px-8 text-center" data-aos="zoom-in">
+    <h2 class="text-3xl md:text-4xl font-poppins font-bold mb-4">Have a technology question?</h2>
+    <p class="text-white/85 mb-8 max-w-2xl mx-auto">Our team can help you turn the right idea into a reliable solution.</p>
+    <a href="contact" class="btn btn-white">Talk to Our Team <i class="fa-solid fa-arrow-right"></i></a>
+  </div>
+</section>
+
+<footer id="footer" class="pt-16 pb-0">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-10 pb-12">
+    <div>
+      <img src="image/techaid-logo-light.png" alt="TechAid Technology" class="h-10 mb-4 footer-logo">
+      <p class="text-white/75 text-sm mb-5">Your trusted IT partner for complete business technology solutions.</p>
+      <div class="flex gap-3"><a href="https://www.facebook.com/techsheba24" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a><a href="https://www.linkedin.com/company/tech-sheba/" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a></div>
+    </div>
+    <div><h4 class="footer-title">Quick Links</h4><ul class="space-y-2 text-sm"><li><a href="./" class="footer-link">Home</a></li><li><a href="about" class="footer-link">About Us</a></li><li><a href="services" class="footer-link">Services</a></li><li><a href="plans" class="footer-link">Plans</a></li><li><a href="blog" class="footer-link">Blog</a></li><li><a href="contact" class="footer-link">Contact</a></li></ul></div>
+    <div><h4 class="footer-title">Our Services</h4><ul class="space-y-2 text-sm"><li><a href="services" class="footer-link">IT Support & Helpdesk</a></li><li><a href="services" class="footer-link">Network Setup</a></li><li><a href="services" class="footer-link">Server Configuration</a></li><li><a href="services" class="footer-link">CCTV Installation</a></li><li><a href="services" class="footer-link">Web & App Development</a></li></ul></div>
+    <div><h4 class="footer-title">Contact Info</h4><ul class="space-y-3 text-sm text-white/75"><li><i class="fa-solid fa-location-dot text-primary-light mr-2"></i>House no 33, Road no 5, Nikunja 2, Khilkhet 1229, Dhaka.</li><li><i class="fa-solid fa-phone text-primary-light mr-2"></i><a href="tel:+8801620903488">+880 1620-903488</a></li><li><i class="fa-solid fa-envelope text-primary-light mr-2"></i><a href="mailto:contact24.techaid@gmail.com">contact24.techaid@gmail.com</a></li></ul></div>
+  </div>
+  <div class="footer-bottom py-5"><div class="max-w-7xl mx-auto px-5 lg:px-8 text-center text-sm text-white/70"><p>© 2026 TechAid Technology. All rights reserved.</p></div></div>
+</footer>
+
+<a href="https://wa.me/8801620903488" target="_blank" rel="noopener" id="whatsapp-btn" class="floating-btn" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+<button id="back-to-top" class="floating-btn" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script src="js/main.js"></script>
+<script src="/js/cms.js"></script></body>
+</html>
+

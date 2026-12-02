@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Us - TechAid Technology</title>
+<meta name="description" content="Get in touch with TechAid Technology for IT support, networking, CCTV, and web development services.">
+
+<link rel="icon" type="image/png" href="image/techaid-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+
+<script>
+  tailwind.config = {
+    theme: { extend: {
+      colors: { primary: '#1554A5', 'primary-dark': '#0B2D57', 'primary-light': '#E7EFF8' },
+      fontFamily: { poppins: ['Plus Jakarta Sans', 'sans-serif'], inter: ['Manrope', 'sans-serif'] }
+    }}
+  }
+</script>
+</head>
+<body class="font-inter inner-page">
+
+<!-- NAVBAR -->
+<header id="navbar">
+  <nav class="max-w-7xl mx-auto px-5 lg:px-8 flex items-center justify-between h-20">
+    <a href="./"><img src="image/techaid-logo-dark.png" alt="TechAid Technology Logo" class="h-10 md:h-11 logo-default"><img src="image/techaid-logo-light.png" alt="TechAid Technology Logo" class="h-10 md:h-11 logo-light"></a>
+    <div class="hidden lg:flex items-center gap-8">
+      <a href="./" class="nav-link">Home</a>
+      <a href="about" class="nav-link">About</a>
+      <a href="services" class="nav-link">Services</a>
+      <a href="plans" class="nav-link">Plans</a>
+      <a href="blog" class="nav-link">Blog</a>
+      <a href="career" class="nav-link">Career</a>
+      <a href="contact" class="nav-link">Contact</a>
+    </div>
+    <div class="hidden lg:flex items-center gap-4">
+      <a href="contact" class="btn btn-primary !py-3 !px-6 text-sm">Get Service</a>
+    </div>
+    <button id="menu-toggle-btn" class="lg:hidden text-2xl text-primary"><i class="fa-solid fa-bars"></i></button>
+  </nav>
+</header>
+
+<div id="mobile-overlay"></div>
+<div id="mobile-menu" class="px-6 py-6">
+  <div class="flex items-center justify-between mb-8">
+    <img src="image/techaid-logo-dark.png" alt="TechAid Technology Logo" class="h-9 logo-default">
+    <img src="image/techaid-logo-light.png" alt="TechAid Technology Logo" class="h-9 logo-light">
+    <button id="menu-close-btn" class="text-2xl text-gray-500"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+  <a href="./" class="mobile-nav-link">Home</a>
+  <a href="about" class="mobile-nav-link">About</a>
+  <a href="services" class="mobile-nav-link">Services</a>
+  <a href="plans" class="mobile-nav-link">Plans</a>
+  <a href="blog" class="mobile-nav-link">Blog</a>
+  <a href="career" class="mobile-nav-link">Career</a>
+  <a href="contact" class="mobile-nav-link">Contact</a>
+  <a href="contact" class="btn btn-primary w-full mt-6">Get Service</a>
+</div>
+
+<!-- PAGE BANNER -->
+<section class="page-banner page-banner-contact text-white py-16">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8 relative z-10 text-center">
+    <h1 class="text-4xl md:text-5xl font-poppins font-bold mb-3">Contact Us</h1>
+    <p class="breadcrumb-item"><a href="./" class="hover:text-white">Home</a> <span class="mx-2">/</span> <span class="breadcrumb-item current">Contact</span></p>
+  </div>
+</section>
+
+<!-- CONTACT FORM + INFO -->
+<section class="py-20 bg-white">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8 grid lg:grid-cols-2 gap-10">
+
+    <!-- FORM -->
+    <div data-aos="fade-right" class="contact-form-panel">
+      <span class="badge-pill">Send Message</span>
+      <h2 class="section-title">Get in Touch</h2>
+      <p class="text-gray-500 mb-6">Fill up the form and our team will get back to you within 24 hours.</p>
+
+      <div id="form-success-msg" class="bg-green-50 border border-green-200 text-green-700 p-4 rounded-lg mb-5">
+        <i class="fa-solid fa-circle-check mr-2"></i>Thank you! Your message has been sent successfully.
+      </div>
+
+      <form id="contact-form" class="space-y-4" action="contact.php" method="post">
+        <div>
+          <label for="name" class="block text-sm font-medium mb-1">Your Name *</label>
+          <input type="text" id="name" name="name" class="form-input" placeholder="Enter your full name" autocomplete="name" required>
+          <p id="name-error" class="form-error">Please enter your name.</p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label for="email" class="block text-sm font-medium mb-1">Email *</label>
+            <input type="email" id="email" name="email" class="form-input" placeholder="you@example.com" autocomplete="email" required>
+            <p id="email-error" class="form-error">Please enter a valid email.</p>
+          </div>
+          <div>
+            <label for="phone" class="block text-sm font-medium mb-1">Phone *</label>
+            <input type="tel" id="phone" name="phone" class="form-input" placeholder="+880 1620-903488" autocomplete="tel" required>
+            <p id="phone-error" class="form-error">Please enter a valid phone number.</p>
+          </div>
+        </div>
+
+        <div>
+          <label for="service" class="block text-sm font-medium mb-1">Service Interested In</label>
+          <select id="service" name="service" class="form-input">
+            <option value="">-- Select a service --</option>
+            <option>IT Support & Helpdesk</option>
+            <option>Network Setup & Configuration</option>
+            <option>Server Configuration</option>
+            <option>CCTV Installation & Monitoring</option>
+            <option>Access Control Systems</option>
+            <option>Website Design & Development</option>
+            <option>Mobile App Development</option>
+            <option>Basic Plan</option>
+            <option>Standard Plan</option>
+            <option>Premium Plan</option>
+            <option>Custom Plan</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="message" class="block text-sm font-medium mb-1">Your Message *</label>
+          <textarea id="message" name="message" rows="5" class="form-input" placeholder="Tell us about your requirement..." required></textarea>
+          <p id="message-error" class="form-error">Please write your message.</p>
+        </div>
+
+        <input type="text" name="website" class="contact-honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button type="submit" class="btn btn-primary w-full sm:w-auto">Send Message <i class="fa-solid fa-paper-plane"></i></button>
+      </form>
+    </div>
+
+    <!-- INFO CARDS -->
+    <div data-aos="fade-left" class="space-y-5">
+      <div class="card p-6 flex items-start gap-4">
+        <div class="icon-box flex-shrink-0"><i class="fa-solid fa-location-dot"></i></div>
+        <div>
+          <h3 class="text-lg mb-1">Our Office</h3>
+          <p class="text-gray-500 text-sm">House no 33, Road no 5,<br>Nikunja 2, Khilkhet 1229, Dhaka.</p>
+        </div>
+      </div>
+
+      <div class="card p-6 flex items-start gap-4">
+        <div class="icon-box flex-shrink-0"><i class="fa-solid fa-phone"></i></div>
+        <div>
+          <h3 class="text-lg mb-1">Phone</h3>
+          <p class="text-gray-500 text-sm"><a href="tel:+8801620903488">+880 1620-903488</a><br><span class="text-primary font-medium">WhatsApp available</span></p>
+        </div>
+      </div>
+
+      <div class="card p-6 flex items-start gap-4">
+        <div class="icon-box flex-shrink-0"><i class="fa-solid fa-envelope"></i></div>
+        <div>
+          <h3 class="text-lg mb-1">Email</h3>
+          <p class="text-gray-500 text-sm"><a href="mailto:contact24.techaid@gmail.com">contact24.techaid@gmail.com</a></p>
+        </div>
+      </div>
+
+      <div class="card p-6 flex items-start gap-4">
+        <div class="icon-box flex-shrink-0"><i class="fa-solid fa-clock"></i></div>
+        <div>
+          <h3 class="text-lg mb-1">Working Hours</h3>
+          <p class="text-gray-500 text-sm">Sat - Thu: 9:00 AM - 8:00 PM<br>Friday: Closed<br><span class="text-primary font-medium">24/7 Emergency Support Available</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MAP -->
+<section class="pb-20 bg-white">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8">
+    <!-- এখানে Google Map এর iframe replace করুন -->
+    <div class="rounded-2xl overflow-hidden shadow-lg">
+      <iframe
+        src="https://www.google.com/maps?q=House+no+33,+Road+no+5,+Nikunja+2,+Khilkhet+1229,+Dhaka&output=embed"
+        width="100%" height="400" style="border:0;" allowfullscreen="" loading="lazy">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="footer" class="pt-16 pb-0">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-10 pb-12">
+    <div>
+      <img src="image/techaid-logo-light.png" alt="TechAid Technology" class="h-10 mb-4 footer-logo">
+      <p class="text-white/75 text-sm mb-5">Your trusted IT partner for complete business technology solutions.</p>
+      <div class="flex gap-3">
+        <a href="https://www.facebook.com/techsheba24" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="https://www.linkedin.com/company/tech-sheba/" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+      </div>
+    </div>
+    <div>
+      <h4 class="footer-title">Quick Links</h4>
+      <ul class="space-y-2 text-sm">
+        <li><a href="./" class="footer-link">Home</a></li>
+        <li><a href="about" class="footer-link">About Us</a></li>
+        <li><a href="services" class="footer-link">Services</a></li>
+        <li><a href="plans" class="footer-link">Plans</a></li>
+        <li><a href="blog" class="footer-link">Blog</a></li>
+        <li><a href="contact" class="footer-link">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="footer-title">Our Services</h4>
+      <ul class="space-y-2 text-sm">
+        <li><a href="services" class="footer-link">IT Support & Helpdesk</a></li>
+        <li><a href="services" class="footer-link">Network Setup</a></li>
+        <li><a href="services" class="footer-link">Server Configuration</a></li>
+        <li><a href="services" class="footer-link">CCTV Installation</a></li>
+        <li><a href="services" class="footer-link">Access Control</a></li>
+        <li><a href="services" class="footer-link">Web & App Development</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="footer-title">Contact Info</h4>
+      <ul class="space-y-3 text-sm text-white/75 mb-5">
+        <li><i class="fa-solid fa-location-dot text-primary-light mr-2"></i>House no 33, Road no 5, Nikunja 2, Khilkhet 1229, Dhaka.</li>
+        <li><i class="fa-solid fa-phone text-primary-light mr-2"></i><a href="tel:+8801620903488">+880 1620-903488</a></li>
+        <li><i class="fa-solid fa-envelope text-primary-light mr-2"></i><a href="mailto:contact24.techaid@gmail.com">contact24.techaid@gmail.com</a></li>
+      </ul>
+      <form onsubmit="event.preventDefault(); alert('Subscribed!');" class="flex gap-2">
+        <input type="email" placeholder="Your email" required class="newsletter-input flex-1 px-3 py-2 rounded-lg text-sm outline-none">
+        <button type="submit" class="btn btn-primary !py-2 !px-4 text-sm">Go</button>
+      </form>
+    </div>
+  </div>
+  <div class="footer-bottom py-5">
+    <div class="max-w-7xl mx-auto px-5 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-3 text-sm text-white/70">
+      <p>© 2026 TechAid Technology. All rights reserved.</p>
+      <p>Designed with <i class="fa-solid fa-heart text-red-400"></i> by TechAid Technology Team</p>
+    </div>
+  </div>
+</footer>
+
+<a href="https://wa.me/8801620903488" target="_blank" rel="noopener" id="whatsapp-btn" class="floating-btn" aria-label="WhatsApp">
+  <i class="fa-brands fa-whatsapp"></i>
+</a>
+<button id="back-to-top" class="floating-btn" aria-label="Back to top">
+  <i class="fa-solid fa-arrow-up"></i>
+</button>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script src="js/main.js"></script>
+<script src="/js/cms.js"></script></body>
+</html>

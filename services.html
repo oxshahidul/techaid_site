@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Services - TechAid Technology</title>
+<meta name="description" content="Complete IT services: support, networking, servers, CCTV, access control, web and app development.">
+
+<link rel="icon" type="image/png" href="image/techaid-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+
+<script>
+  tailwind.config = {
+    theme: { extend: {
+      colors: { primary: '#1554A5', 'primary-dark': '#0B2D57', 'primary-light': '#E7EFF8' },
+      fontFamily: { poppins: ['Plus Jakarta Sans', 'sans-serif'], inter: ['Manrope', 'sans-serif'] }
+    }}
+  }
+</script>
+</head>
+<body class="font-inter inner-page">
+
+<!-- NAVBAR -->
+<header id="navbar">
+  <nav class="max-w-7xl mx-auto px-5 lg:px-8 flex items-center justify-between h-20">
+    <a href="./"><img src="image/techaid-logo-dark.png" alt="TechAid Technology Logo" class="h-10 md:h-11 logo-default"><img src="image/techaid-logo-light.png" alt="TechAid Technology Logo" class="h-10 md:h-11 logo-light"></a>
+    <div class="hidden lg:flex items-center gap-8">
+      <a href="./" class="nav-link">Home</a>
+      <a href="about" class="nav-link">About</a>
+      <a href="services" class="nav-link">Services</a>
+      <a href="plans" class="nav-link">Plans</a>
+      <a href="blog" class="nav-link">Blog</a>
+      <a href="career" class="nav-link">Career</a>
+      <a href="contact" class="nav-link">Contact</a>
+    </div>
+    <div class="hidden lg:flex items-center gap-4">
+      <a href="contact" class="btn btn-primary !py-3 !px-6 text-sm">Get Service</a>
+    </div>
+    <button id="menu-toggle-btn" class="lg:hidden text-2xl text-primary"><i class="fa-solid fa-bars"></i></button>
+  </nav>
+</header>
+
+<div id="mobile-overlay"></div>
+<div id="mobile-menu" class="px-6 py-6">
+  <div class="flex items-center justify-between mb-8">
+    <img src="image/techaid-logo-dark.png" alt="TechAid Technology Logo" class="h-9 logo-default">
+    <img src="image/techaid-logo-light.png" alt="TechAid Technology Logo" class="h-9 logo-light">
+    <button id="menu-close-btn" class="text-2xl text-gray-500"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+  <a href="./" class="mobile-nav-link">Home</a>
+  <a href="about" class="mobile-nav-link">About</a>
+  <a href="services" class="mobile-nav-link">Services</a>
+  <a href="plans" class="mobile-nav-link">Plans</a>
+  <a href="blog" class="mobile-nav-link">Blog</a>
+  <a href="career" class="mobile-nav-link">Career</a>
+  <a href="contact" class="mobile-nav-link">Contact</a>
+  <a href="contact" class="btn btn-primary w-full mt-6">Get Service</a>
+</div>
+
+<!-- PAGE BANNER -->
+<section class="page-banner page-banner-services text-white py-16">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8 relative z-10 text-center">
+    <h1 class="text-4xl md:text-5xl font-poppins font-bold mb-3">Our Services</h1>
+    <p class="breadcrumb-item"><a href="./" class="hover:text-white">Home</a> <span class="mx-2">/</span> <span class="breadcrumb-item current">Services</span></p>
+  </div>
+</section>
+
+<!-- SERVICES LIST -->
+<section class="py-20 bg-white">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8">
+    <div class="text-center mb-14">
+      <span class="badge-pill">What We Do</span>
+      <h2 class="section-title">Complete IT Services Under One Roof</h2>
+      <p class="section-subtitle mx-auto">From daily support to complex infrastructure — we've got you covered.</p>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-7">
+
+      <!-- Service 1 -->
+      <div class="card card-color-hover p-8" data-aos="fade-up">
+        <div class="icon-box mb-5"><i class="fa-solid fa-headset"></i></div>
+        <h3 class="text-xl mb-3">IT Support & Helpdesk</h3>
+        <p class="text-gray-600 text-sm mb-5">Reliable 24/7 IT support to keep your business running without downtime.</p>
+        <ul class="space-y-2 text-sm text-gray-600">
+          <li><i class="fa-solid fa-check text-primary mr-2"></i>Remote & onsite support</li>
+          <li><i class="fa-solid fa-check text-primary mr-2"></i>Hardware & software troubleshooting</li>
+          <li><i class="fa-solid fa-check text-primary mr-2"></i>OS installation & updates</li>
+          <li><i class="fa-solid fa-check text-primary mr-2"></i>Data backup & recovery</li>
+        </ul>
+        <div class="mt-6 pt-4 border-t border-gray-100 flex items-center justify-between gap-3"><a href="contact" class="btn btn-primary !py-2.5 !px-5 text-sm">Get Service</a><a href="https://wa.me/8801620903488" target="_blank" rel="noopener" aria-label="WhatsApp" class="w-10 h-10 rounded-xl bg-emerald-500 text-white flex items-center justify-center hover:bg-emerald-600 transition"><i class="fa-brands fa-whatsapp text-lg"></i></a></div>
+      </div>
+
+      <!-- Service 2 -->
+      <div class="card card-color-hover p-8" data-aos="fade-up" data-aos-delay="50">
+        <div class="icon-box mb-5"><i class="fa-solid fa-network-wired"></i></div>
+        <h3 class="text-xl mb-3">Network Setup & Configuration</h3>
+        <p class="text-gray-600 text-sm mb-5">Design and deploy reliable wired & wireless networks for your office.</p>
+        <ul class="space-y-2 text-sm text-gray-600">
+          <li><i class="fa-solid fa-check text-primary mr-2"></i>LAN/WAN setup</li>
+          <li><i class="fa-solid fa-check text-primary mr-2"></i>Wi-Fi configuration</li>
+          <li><i class="fa-solid fa-check text-primary mr-2"></i>Router & switch setup</li>
+          <li><i class="fa-solid fa-check text-primary mr-2"></i>Network security</li>
+        </ul>
+        <div class="mt-6 pt-4 border-t border-gray-100 flex items-center justify-between gap-3"><a href="contact" class="btn btn-primary !py-2.5 !px-5 text-sm">Get Service</a><a href="https://wa.me/8801620903488" target="_blank" rel="noopener" aria-label="WhatsApp" class="w-10 h-10 rounded-xl bg-emerald-500 text-white flex items-center justify-center hover:bg-emerald-600 transition"><i class="fa-brands fa-whatsapp text-lg"></i></a></div>
+      </div>
+
+      <!-- Service 3 -->
+      <div class="card card-color-hover p-8" data-aos="fade-up" data-aos-delay="100">
+        <div class="icon-box mb-5"><i class="fa-solid fa-server"></i></div>
+        <h3 class="text-xl mb-3">Server Configuration</h3>
+        <p class="text-gray-600 text-sm mb-5">Professional server setup, management, and monitoring.</p>
+        <ul class="space-y-2 text-sm text-gray-600">
+          <li><i class="fa-solid fa-check text-primary mr-2"></i>Windows/Linux server setup</li>
+          <li><i class="fa-solid fa-check text-primary mr-2"></i>Active Directory</li>
+          <li><i class="fa-solid fa-check text-primary mr-2"></i>Cloud server (AWS/Azure)</li>
+          <li><i class="fa-solid fa-check text-primary mr-2"></i>Server monitoring</li>
+        </ul>
+        <div class="mt-6 pt-4 border-t border-gray-100 flex items-center justify-between gap-3"><a href="contact" class="btn btn-primary !py-2.5 !px-5 text-sm">Get Service</a><a href="https://wa.me/8801620903488" target="_blank" rel="noopener" aria-label="WhatsApp" class="w-10 h-10 rounded-xl bg-emerald-500 text-white flex items-center justify-center hover:bg-emerald-600 transition"><i class="fa-brands fa-whatsapp text-lg"></i></a></div>
+      </div>
+
+      <!-- Service 4 -->
+      <div class="card card-color-hover p-8" data-aos="fade-up" data-aos-delay="150">
+        <div class="icon-box mb-5"><i class="fa-solid fa-video"></i></div>
+        <h3 class="text-xl mb-3">CCTV Installation & Monitoring</h3>
+        <p class="text-gray-600 text-sm mb-5">Secure your premises with modern CCTV solutions.</p>
+        <ul class="space-y-2 text-sm text-gray-600">
+          <li><i class="fa-solid fa-check text-primary mr-2"></i>HD & IP camera installation</li>
+          <li><i class="fa-solid fa-check text-primary mr-2"></i>DVR/NVR setup</li>
+          <li><i class="fa-solid fa-check text-primary mr-2"></i>Remote mobile monitoring</li>
+          <li><i class="fa-solid fa-check text-primary mr-2"></i>Maintenance & support</li>
+        </ul>
+        <div class="mt-6 pt-4 border-t border-gray-100 flex items-center justify-between gap-3"><a href="contact" class="btn btn-primary !py-2.5 !px-5 text-sm">Get Service</a><a href="https://wa.me/8801620903488" target="_blank" rel="noopener" aria-label="WhatsApp" class="w-10 h-10 rounded-xl bg-emerald-500 text-white flex items-center justify-center hover:bg-emerald-600 transition"><i class="fa-brands fa-whatsapp text-lg"></i></a></div>
+      </div>
+
+      <!-- Service 5 -->
+      <div class="card card-color-hover p-8" data-aos="fade-up" data-aos-delay="200">
+        <div class="icon-box mb-5"><i class="fa-solid fa-fingerprint"></i></div>
+        <h3 class="text-xl mb-3">Access Control Systems</h3>
+        <p class="text-gray-600 text-sm mb-5">Control who enters your premises with smart access solutions.</p>
+        <ul class="space-y-2 text-sm text-gray-600">
+          <li><i class="fa-solid fa-check text-primary mr-2"></i>Biometric & card access</li>
+          <li><i class="fa-solid fa-check text-primary mr-2"></i>Door lock integration</li>
+          <li><i class="fa-solid fa-check text-primary mr-2"></i>Attendance systems</li>
+          <li><i class="fa-solid fa-check text-primary mr-2"></i>Time & attendance reports</li>
+        </ul>
+        <div class="mt-6 pt-4 border-t border-gray-100 flex items-center justify-between gap-3"><a href="contact" class="btn btn-primary !py-2.5 !px-5 text-sm">Get Service</a><a href="https://wa.me/8801620903488" target="_blank" rel="noopener" aria-label="WhatsApp" class="w-10 h-10 rounded-xl bg-emerald-500 text-white flex items-center justify-center hover:bg-emerald-600 transition"><i class="fa-brands fa-whatsapp text-lg"></i></a></div>
+      </div>
+
+      <!-- Service 6 -->
+      <div class="card card-color-hover p-8" data-aos="fade-up" data-aos-delay="250">
+        <div class="icon-box mb-5"><i class="fa-solid fa-code"></i></div>
+        <h3 class="text-xl mb-3">Website Design & Development</h3>
+        <p class="text-gray-600 text-sm mb-5">Modern, responsive websites that convert visitors into customers.</p>
+        <ul class="space-y-2 text-sm text-gray-600">
+          <li><i class="fa-solid fa-check text-primary mr-2"></i>Custom website design</li>
+          <li><i class="fa-solid fa-check text-primary mr-2"></i>E-commerce solutions</li>
+          <li><i class="fa-solid fa-check text-primary mr-2"></i>SEO-friendly development</li>
+          <li><i class="fa-solid fa-check text-primary mr-2"></i>Website maintenance</li>
+        </ul>
+        <div class="mt-6 pt-4 border-t border-gray-100 flex items-center justify-between gap-3"><a href="contact" class="btn btn-primary !py-2.5 !px-5 text-sm">Get Service</a><a href="https://wa.me/8801620903488" target="_blank" rel="noopener" aria-label="WhatsApp" class="w-10 h-10 rounded-xl bg-emerald-500 text-white flex items-center justify-center hover:bg-emerald-600 transition"><i class="fa-brands fa-whatsapp text-lg"></i></a></div>
+      </div>
+
+      <!-- Service 7 -->
+      <div class="card card-color-hover p-8" data-aos="fade-up" data-aos-delay="300">
+        <div class="icon-box mb-5"><i class="fa-solid fa-mobile-screen"></i></div>
+        <h3 class="text-xl mb-3">Mobile App Development</h3>
+        <p class="text-gray-600 text-sm mb-5">Custom Android & iOS apps to grow your business digitally.</p>
+        <ul class="space-y-2 text-sm text-gray-600">
+          <li><i class="fa-solid fa-check text-primary mr-2"></i>Android & iOS apps</li>
+          <li><i class="fa-solid fa-check text-primary mr-2"></i>Cross-platform (Flutter/RN)</li>
+          <li><i class="fa-solid fa-check text-primary mr-2"></i>API integration</li>
+          <li><i class="fa-solid fa-check text-primary mr-2"></i>App store deployment</li>
+        </ul>
+        <div class="mt-6 pt-4 border-t border-gray-100 flex items-center justify-between gap-3"><a href="contact" class="btn btn-primary !py-2.5 !px-5 text-sm">Get Service</a><a href="https://wa.me/8801620903488" target="_blank" rel="noopener" aria-label="WhatsApp" class="w-10 h-10 rounded-xl bg-emerald-500 text-white flex items-center justify-center hover:bg-emerald-600 transition"><i class="fa-brands fa-whatsapp text-lg"></i></a></div>
+      </div>
+
+      <!-- Starter plan -->
+      <div class="card p-8 bg-primary text-white" data-aos="fade-up" data-aos-delay="350">
+        <div class="icon-box mb-5 !bg-white/20 !text-white"><i class="fa-solid fa-layer-group"></i></div>
+        <h3 class="text-xl mb-3 text-white">Need Something Else?</h3>
+        <p class="text-white/85 text-sm mb-5">Start with the essential IT services your growing business needs.</p>
+        <a href="contact" class="btn btn-white !py-3 !px-5 text-sm">Contact Us <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="hero-gradient py-16 text-white">
+  <div class="max-w-5xl mx-auto px-5 lg:px-8 text-center" data-aos="zoom-in">
+    <h2 class="text-3xl md:text-4xl font-poppins font-bold mb-4">Need a custom solution?</h2>
+    <p class="text-white/85 mb-8 max-w-2xl mx-auto">Tell us your requirements and our team will craft the perfect plan for your business.</p>
+    <a href="contact" class="btn btn-white">Get a Free Quote <i class="fa-solid fa-arrow-right"></i></a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="footer" class="pt-16 pb-0">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-10 pb-12">
+    <div>
+      <img src="image/techaid-logo-light.png" alt="TechAid Technology" class="h-10 mb-4 footer-logo">
+      <p class="text-white/75 text-sm mb-5">Your trusted IT partner for complete business technology solutions.</p>
+      <div class="flex gap-3">
+        <a href="https://www.facebook.com/techsheba24" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="https://www.linkedin.com/company/tech-sheba/" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+      </div>
+    </div>
+    <div>
+      <h4 class="footer-title">Quick Links</h4>
+      <ul class="space-y-2 text-sm">
+        <li><a href="./" class="footer-link">Home</a></li>
+        <li><a href="about" class="footer-link">About Us</a></li>
+        <li><a href="services" class="footer-link">Services</a></li>
+        <li><a href="plans" class="footer-link">Plans</a></li>
+        <li><a href="blog" class="footer-link">Blog</a></li>
+        <li><a href="contact" class="footer-link">Contact</a></li>
+      </ul>
+        <div class="mt-6 pt-4 border-t border-gray-100 flex items-center justify-between gap-3"><a href="contact" class="btn btn-primary !py-2.5 !px-5 text-sm">Get Service</a><a href="https://wa.me/8801620903488" target="_blank" rel="noopener" aria-label="WhatsApp" class="w-10 h-10 rounded-xl bg-emerald-500 text-white flex items-center justify-center hover:bg-emerald-600 transition"><i class="fa-brands fa-whatsapp text-lg"></i></a></div>
+    </div>
+    <div>
+      <h4 class="footer-title">Our Services</h4>
+      <ul class="space-y-2 text-sm">
+        <li><a href="services" class="footer-link">IT Support & Helpdesk</a></li>
+        <li><a href="services" class="footer-link">Network Setup</a></li>
+        <li><a href="services" class="footer-link">Server Configuration</a></li>
+        <li><a href="services" class="footer-link">CCTV Installation</a></li>
+        <li><a href="services" class="footer-link">Access Control</a></li>
+        <li><a href="services" class="footer-link">Web & App Development</a></li>
+      </ul>
+        <div class="mt-6 pt-4 border-t border-gray-100 flex items-center justify-between gap-3"><a href="contact" class="btn btn-primary !py-2.5 !px-5 text-sm">Get Service</a><a href="https://wa.me/8801620903488" target="_blank" rel="noopener" aria-label="WhatsApp" class="w-10 h-10 rounded-xl bg-emerald-500 text-white flex items-center justify-center hover:bg-emerald-600 transition"><i class="fa-brands fa-whatsapp text-lg"></i></a></div>
+    </div>
+    <div>
+      <h4 class="footer-title">Contact Info</h4>
+      <ul class="space-y-3 text-sm text-white/75 mb-5">
+        <li><i class="fa-solid fa-location-dot text-primary-light mr-2"></i>House no 33, Road no 5, Nikunja 2, Khilkhet 1229, Dhaka.</li>
+        <li><i class="fa-solid fa-phone text-primary-light mr-2"></i><a href="tel:+8801620903488">+880 1620-903488</a></li>
+        <li><i class="fa-solid fa-envelope text-primary-light mr-2"></i><a href="mailto:contact24.techaid@gmail.com">contact24.techaid@gmail.com</a></li>
+      </ul>
+      <form onsubmit="event.preventDefault(); alert('Subscribed!');" class="flex gap-2">
+        <input type="email" placeholder="Your email" required class="newsletter-input flex-1 px-3 py-2 rounded-lg text-sm outline-none">
+        <button type="submit" class="btn btn-primary !py-2 !px-4 text-sm">Go</button>
+      </form>
+    </div>
+  </div>
+  <div class="footer-bottom py-5">
+    <div class="max-w-7xl mx-auto px-5 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-3 text-sm text-white/70">
+      <p>© 2026 TechAid Technology. All rights reserved.</p>
+      <p>Designed with <i class="fa-solid fa-heart text-red-400"></i> by TechAid Technology Team</p>
+    </div>
+  </div>
+</footer>
+
+<a href="https://wa.me/8801620903488" target="_blank" rel="noopener" id="whatsapp-btn" class="floating-btn" aria-label="WhatsApp">
+  <i class="fa-brands fa-whatsapp"></i>
+</a>
+<button id="back-to-top" class="floating-btn" aria-label="Back to top">
+  <i class="fa-solid fa-arrow-up"></i>
+</button>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script src="js/main.js"></script>
+<script src="/js/cms.js"></script></body>
+</html>

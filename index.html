@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TechAid Technology - Your Trusted IT Partner</title>
+<meta name="description" content="TechAid Technology offers complete IT solutions: IT support, networking, servers, CCTV, access control, web & app development.">
+
+<link rel="icon" type="image/png" href="image/techaid-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=2">
+
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          primary: '#1554A5',
+          'primary-dark': '#0B2D57',
+          'primary-light': '#E7EFF8',
+        },
+        fontFamily: {
+          poppins: ['Plus Jakarta Sans', 'sans-serif'],
+          inter: ['Manrope', 'sans-serif'],
+        }
+      }
+    }
+  }
+</script>
+</head>
+<body class="font-inter home-page">
+
+<!-- ============ NAVBAR ============ -->
+<header id="navbar">
+  <nav class="max-w-7xl mx-auto px-5 lg:px-8 flex items-center justify-between h-20">
+    <a href="./" class="flex items-center">
+      <img src="image/techaid-logo-dark.png" alt="TechAid Technology Logo" class="h-10 md:h-11 logo-default">
+      <img src="image/techaid-logo-light.png" alt="TechAid Technology Logo" class="h-10 md:h-11 logo-light">
+    </a>
+    <div class="hidden lg:flex items-center gap-8">
+      <a href="./" class="nav-link">Home</a>
+      <a href="about" class="nav-link">About</a>
+      <a href="services" class="nav-link">Services</a>
+      <a href="plans" class="nav-link">Plans</a>
+      <a href="blog" class="nav-link">Blog</a>
+      <a href="career" class="nav-link">Career</a>
+      <a href="contact" class="nav-link">Contact</a>
+    </div>
+    <div class="hidden lg:flex items-center gap-4">
+      <a href="contact" class="btn btn-primary !py-3 !px-6 text-sm">Get Service</a>
+    </div>
+    <button id="menu-toggle-btn" class="lg:hidden text-2xl text-primary">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+  </nav>
+</header>
+
+<div id="mobile-overlay"></div>
+<div id="mobile-menu" class="px-6 py-6">
+  <div class="flex items-center justify-between mb-8">
+    <img src="image/techaid-logo-dark.png" alt="TechAid Technology Logo" class="h-9 logo-default">
+    <img src="image/techaid-logo-light.png" alt="TechAid Technology Logo" class="h-9 logo-light">
+    <button id="menu-close-btn" class="text-2xl text-gray-500"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+  <a href="./" class="mobile-nav-link">Home</a>
+  <a href="about" class="mobile-nav-link">About</a>
+  <a href="services" class="mobile-nav-link">Services</a>
+  <a href="plans" class="mobile-nav-link">Plans</a>
+  <a href="blog" class="mobile-nav-link">Blog</a>
+  <a href="career" class="mobile-nav-link">Career</a>
+  <a href="contact" class="mobile-nav-link">Contact</a>
+  <a href="contact" class="btn btn-primary w-full mt-6">Get Service</a>
+</div>
+
+<!-- ============ HERO ============ -->
+<section class="hero-gradient hero-stage text-white relative overflow-hidden">
+  <div class="hero-slider hero-slider-full" id="hero-slider" aria-label="TechAid Technology services showcase">
+    <div class="hero-slide is-active">
+      <img src="image/server.png" alt="Modern server room with blue lights">
+      <div class="hero-slide-caption">
+        <span>Infrastructure</span>
+        <strong>Reliable systems that keep business moving.</strong>
+      </div>
+    </div>
+    <div class="hero-slide">
+      <img src="image/network.jpg" alt="Professional network infrastructure">
+      <div class="hero-slide-caption">
+        <span>Digital Solutions</span>
+        <strong>Technology shaped around your goals.</strong>
+      </div>
+    </div>
+    <div class="hero-slide">
+      <img src="image/circuit.jpg" alt="Close-up of a high-tech circuit board">
+      <div class="hero-slide-caption">
+        <span>Smart Technology</span>
+        <strong>Secure, scalable, and ready for what is next.</strong>
+      </div>
+    </div>
+    <button class="slider-arrow slider-arrow-prev" type="button" aria-label="Previous slide">
+      <i class="fa-solid fa-arrow-left"></i>
+    </button>
+    <button class="slider-arrow slider-arrow-next" type="button" aria-label="Next slide">
+      <i class="fa-solid fa-arrow-right"></i>
+    </button>
+    <div class="slider-dots" role="tablist" aria-label="Choose a slide">
+      <button class="slider-dot is-active" type="button" role="tab" aria-label="Show slide 1" aria-selected="true"></button>
+      <button class="slider-dot" type="button" role="tab" aria-label="Show slide 2" aria-selected="false"></button>
+      <button class="slider-dot" type="button" role="tab" aria-label="Show slide 3" aria-selected="false"></button>
+    </div>
+  </div>
+
+  <div class="hero-content max-w-7xl mx-auto px-5 lg:px-8 relative z-10 grid lg:grid-cols-2 gap-10 items-center">
+    <div class="hero-copy" data-aos="fade-right">
+      <div class="hero-copy-slide is-active">
+        <span class="badge-pill bg-white/15 !text-white">Trusted IT Partner Since 2024</span>
+        <h1 class="text-4xl md:text-5xl lg:text-6xl font-poppins font-bold leading-tight mb-6">
+          Complete IT Solutions for Your Business
+        </h1>
+        <p class="text-lg text-white/85 mb-8 max-w-xl">
+          From IT support to CCTV, networking to web development — TechAid Technology is your one-stop IT partner.
+        </p>
+        <div class="flex flex-wrap gap-4">
+          <a href="services" class="btn btn-white">Explore Services <i class="fa-solid fa-arrow-right"></i></a>
+          <a href="contact" class="btn btn-outline">Contact Us</a>
+        </div>
+      </div>
+      <div class="hero-copy-slide">
+        <span class="badge-pill bg-white/15 !text-white">Complete IT Services</span>
+        <h1 class="text-4xl md:text-5xl lg:text-6xl font-poppins font-bold leading-tight mb-6">
+          Technology That Helps Your Business Grow
+        </h1>
+        <p class="text-lg text-white/85 mb-8 max-w-xl">
+          Build a stronger business with reliable networks, secure servers, CCTV and expert IT support.
+        </p>
+        <div class="flex flex-wrap gap-4">
+          <a href="services" class="btn btn-white">View Our Services <i class="fa-solid fa-arrow-right"></i></a>
+          <a href="contact" class="btn btn-outline">Get a Consultation</a>
+        </div>
+      </div>
+      <div class="hero-copy-slide">
+        <span class="badge-pill bg-white/15 !text-white">Smart Digital Solutions</span>
+        <h1 class="text-4xl md:text-5xl lg:text-6xl font-poppins font-bold leading-tight mb-6">
+          Secure, Scale and Simplify Your IT
+        </h1>
+        <p class="text-lg text-white/85 mb-8 max-w-xl">
+          From website and app development to access control, we create technology that works for you.
+        </p>
+        <div class="flex flex-wrap gap-4">
+          <a href="services" class="btn btn-white">Discover Solutions <i class="fa-solid fa-arrow-right"></i></a>
+          <a href="contact" class="btn btn-outline">Talk to Our Team</a>
+        </div>
+      </div>
+
+      <!-- Hero Stats Bar (shared across all 3 slides) -->
+      <div class="mt-8 pt-6 border-t border-white/15 grid grid-cols-3 gap-4 max-w-lg">
+        <div>
+          <div class="text-2xl sm:text-3xl font-extrabold text-white">99.9%</div>
+          <div class="text-xs text-white/75 mt-0.5">Uptime SLA</div>
+        </div>
+        <div>
+          <div class="text-2xl sm:text-3xl font-extrabold text-amber-400">24/7</div>
+          <div class="text-xs text-white/75 mt-0.5">Support Helpdesk</div>
+        </div>
+        <div>
+          <div class="text-2xl sm:text-3xl font-extrabold text-emerald-400">&lt; 15m</div>
+          <div class="text-xs text-white/75 mt-0.5">Fast Response</div>
+        </div>
+      </div>
+
+      <!-- Mobile/Tablet IT Ecosystem Grid -->
+      <div class="mt-6 grid grid-cols-2 sm:grid-cols-3 gap-2.5 lg:hidden">
+        <a href="services#it-support-helpdesk" class="bg-slate-900/80 border border-cyan-400/30 rounded-xl p-2.5 flex items-center gap-2 text-left">
+          <span class="w-7 h-7 rounded-lg bg-cyan-500/15 text-cyan-400 flex items-center justify-center text-xs shrink-0"><i class="fa-solid fa-headset"></i></span>
+          <div><div class="text-[11px] font-bold text-white leading-tight">IT Helpdesk</div><div class="text-[9px] text-white/70">24/7 Support</div></div>
+        </a>
+        <a href="services#network-setup" class="bg-slate-900/80 border border-cyan-400/30 rounded-xl p-2.5 flex items-center gap-2 text-left">
+          <span class="w-7 h-7 rounded-lg bg-cyan-500/15 text-cyan-400 flex items-center justify-center text-xs shrink-0"><i class="fa-solid fa-network-wired"></i></span>
+          <div><div class="text-[11px] font-bold text-white leading-tight">Network Setup</div><div class="text-[9px] text-white/70">Wired &amp; Wi-Fi</div></div>
+        </a>
+        <a href="services#server-configuration" class="bg-slate-900/80 border border-cyan-400/30 rounded-xl p-2.5 flex items-center gap-2 text-left">
+          <span class="w-7 h-7 rounded-lg bg-cyan-500/15 text-cyan-400 flex items-center justify-center text-xs shrink-0"><i class="fa-solid fa-server"></i></span>
+          <div><div class="text-[11px] font-bold text-white leading-tight">Server Config</div><div class="text-[9px] text-white/70">Cloud &amp; Local</div></div>
+        </a>
+        <a href="services#cctv-installation" class="bg-slate-900/80 border border-cyan-400/30 rounded-xl p-2.5 flex items-center gap-2 text-left">
+          <span class="w-7 h-7 rounded-lg bg-cyan-500/15 text-cyan-400 flex items-center justify-center text-xs shrink-0"><i class="fa-solid fa-video"></i></span>
+          <div><div class="text-[11px] font-bold text-white leading-tight">CCTV Security</div><div class="text-[9px] text-white/70">HD IP Cameras</div></div>
+        </a>
+        <a href="services#access-control" class="bg-slate-900/80 border border-cyan-400/30 rounded-xl p-2.5 flex items-center gap-2 text-left">
+          <span class="w-7 h-7 rounded-lg bg-cyan-500/15 text-cyan-400 flex items-center justify-center text-xs shrink-0"><i class="fa-solid fa-fingerprint"></i></span>
+          <div><div class="text-[11px] font-bold text-white leading-tight">Access Control</div><div class="text-[9px] text-white/70">Biometrics</div></div>
+        </a>
+        <a href="services#website-design" class="bg-slate-900/80 border border-cyan-400/30 rounded-xl p-2.5 flex items-center gap-2 text-left">
+          <span class="w-7 h-7 rounded-lg bg-cyan-500/15 text-cyan-400 flex items-center justify-center text-xs shrink-0"><i class="fa-solid fa-code"></i></span>
+          <div><div class="text-[11px] font-bold text-white leading-tight">Web &amp; App Dev</div><div class="text-[9px] text-white/70">Custom Software</div></div>
+        </a>
+      </div>
+    </div>
+
+    <!-- Right-side IT Ecosystem Hub Diagram -->
+    <div class="hidden lg:flex items-center justify-center relative" data-aos="fade-left">
+      <div class="ecosystem-container">
+        <svg class="ecosystem-svg" viewBox="0 0 540 540" fill="none" aria-hidden="true">
+          <defs>
+            <filter id="cyanGlow" x="-50%" y="-50%" width="200%" height="200%">
+              <feGaussianBlur stdDeviation="3" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+          </defs>
+
+          <!-- Crosshair Axis Guides -->
+          <line x1="50" y1="270" x2="490" y2="270" stroke="rgba(0, 210, 255, 0.12)" stroke-width="1" stroke-dasharray="4,6" />
+          <line x1="270" y1="50" x2="270" y2="490" stroke="rgba(0, 210, 255, 0.12)" stroke-width="1" stroke-dasharray="4,6" />
+
+          <!-- Concentric Orbit Rings -->
+          <circle cx="270" cy="270" r="115" stroke="rgba(0, 210, 255, 0.28)" stroke-width="1.2" stroke-dasharray="5,6" class="spin-slow" />
+          <circle cx="270" cy="270" r="185" stroke="rgba(0, 210, 255, 0.2)" stroke-width="1.2" stroke-dasharray="8,8" class="spin-reverse-slow" />
+          <circle cx="270" cy="270" r="245" stroke="rgba(0, 210, 255, 0.1)" stroke-width="1" />
+
+          <!-- 6 Radial Connector Lines -->
+          <line x1="270" y1="205" x2="270" y2="85" stroke="#00D2FF" stroke-width="2" stroke-dasharray="4,5" stroke-opacity="0.8" />
+          <line x1="330" y1="245" x2="405" y2="175" stroke="#00D2FF" stroke-width="2" stroke-dasharray="4,5" stroke-opacity="0.8" />
+          <line x1="330" y1="295" x2="405" y2="365" stroke="#00D2FF" stroke-width="2" stroke-dasharray="4,5" stroke-opacity="0.8" />
+          <line x1="270" y1="335" x2="270" y2="455" stroke="#00D2FF" stroke-width="2" stroke-dasharray="4,5" stroke-opacity="0.8" />
+          <line x1="210" y1="295" x2="135" y2="365" stroke="#00D2FF" stroke-width="2" stroke-dasharray="4,5" stroke-opacity="0.8" />
+          <line x1="210" y1="245" x2="135" y2="175" stroke="#00D2FF" stroke-width="2" stroke-dasharray="4,5" stroke-opacity="0.8" />
+
+          <!-- Static Endpoint Anchor Dots -->
+          <circle cx="270" cy="85" r="4" fill="#061734" stroke="#00D2FF" stroke-width="2" />
+          <circle cx="405" cy="175" r="4" fill="#061734" stroke="#00D2FF" stroke-width="2" />
+          <circle cx="405" cy="365" r="4" fill="#061734" stroke="#00D2FF" stroke-width="2" />
+          <circle cx="270" cy="455" r="4" fill="#061734" stroke="#00D2FF" stroke-width="2" />
+          <circle cx="135" cy="365" r="4" fill="#061734" stroke="#00D2FF" stroke-width="2" />
+          <circle cx="135" cy="175" r="4" fill="#061734" stroke="#00D2FF" stroke-width="2" />
+
+          <!-- Animated Traveling Signal Dots -->
+          <circle r="3.5" fill="#00D2FF" filter="url(#cyanGlow)">
+            <animate attributeName="cx" values="270;270;270" dur="3.5s" repeatCount="indefinite" />
+            <animate attributeName="cy" values="205;85;205" dur="3.5s" repeatCount="indefinite" />
+          </circle>
+          <circle r="3.5" fill="#00D2FF" filter="url(#cyanGlow)">
+            <animate attributeName="cx" values="330;405;330" dur="4s" repeatCount="indefinite" />
+            <animate attributeName="cy" values="245;175;245" dur="4s" repeatCount="indefinite" />
+          </circle>
+          <circle r="3.5" fill="#00D2FF" filter="url(#cyanGlow)">
+            <animate attributeName="cx" values="330;405;330" dur="3.6s" repeatCount="indefinite" />
+            <animate attributeName="cy" values="295;365;295" dur="3.6s" repeatCount="indefinite" />
+          </circle>
+          <circle r="3.5" fill="#00D2FF" filter="url(#cyanGlow)">
+            <animate attributeName="cx" values="270;270;270" dur="3.8s" repeatCount="indefinite" />
+            <animate attributeName="cy" values="335;455;335" dur="3.8s" repeatCount="indefinite" />
+          </circle>
+          <circle r="3.5" fill="#00D2FF" filter="url(#cyanGlow)">
+            <animate attributeName="cx" values="210;135;210" dur="4.2s" repeatCount="indefinite" />
+            <animate attributeName="cy" values="295;365;295" dur="4.2s" repeatCount="indefinite" />
+          </circle>
+          <circle r="3.5" fill="#00D2FF" filter="url(#cyanGlow)">
+            <animate attributeName="cx" values="210;135;210" dur="3.9s" repeatCount="indefinite" />
+            <animate attributeName="cy" values="245;175;245" dur="3.9s" repeatCount="indefinite" />
+          </circle>
+        </svg>
+
+        <!-- Center Hub -->
+        <div class="ecosystem-center-hub">
+          <div class="hub-pulse-ring ring-1"></div>
+          <div class="hub-pulse-ring ring-2"></div>
+          <div class="hub-inner-core">
+            <div class="w-9 h-9 rounded-lg bg-cyan-400/20 text-cyan-300 flex items-center justify-center mb-1">
+              <i class="fa-solid fa-briefcase text-base"></i>
+            </div>
+            <span class="text-[11px] font-bold tracking-wider text-white uppercase leading-tight">YOUR<br><span class="text-[#00D2FF]">BUSINESS</span></span>
+          </div>
+        </div>
+
+        <!-- 6 Surrounding Service Cards -->
+        <a href="services#it-support-helpdesk" class="ecosystem-card card-node-1">
+          <span class="card-icon-box"><i class="fa-solid fa-headset"></i></span>
+          <span class="card-text-box">
+            <span class="card-title">IT Helpdesk</span>
+            <span class="card-sub">24/7 Support</span>
+          </span>
+        </a>
+
+        <a href="services#network-setup" class="ecosystem-card card-node-2">
+          <span class="card-icon-box"><i class="fa-solid fa-network-wired"></i></span>
+          <span class="card-text-box">
+            <span class="card-title">Network Setup</span>
+            <span class="card-sub">Wired &amp; Wi-Fi</span>
+          </span>
+        </a>
+
+        <a href="services#server-configuration" class="ecosystem-card card-node-3">
+          <span class="card-icon-box"><i class="fa-solid fa-server"></i></span>
+          <span class="card-text-box">
+            <span class="card-title">Server Config</span>
+            <span class="card-sub">Cloud &amp; Local</span>
+          </span>
+        </a>
+
+        <a href="services#cctv-installation" class="ecosystem-card card-node-4">
+          <span class="card-icon-box"><i class="fa-solid fa-video"></i></span>
+          <span class="card-text-box">
+            <span class="card-title">CCTV Security</span>
+            <span class="card-sub">HD IP Cameras</span>
+          </span>
+        </a>
+
+        <a href="services#access-control" class="ecosystem-card card-node-5">
+          <span class="card-icon-box"><i class="fa-solid fa-fingerprint"></i></span>
+          <span class="card-text-box">
+            <span class="card-title">Access Control</span>
+            <span class="card-sub">Biometrics</span>
+          </span>
+        </a>
+
+        <a href="services#website-design" class="ecosystem-card card-node-6">
+          <span class="card-icon-box"><i class="fa-solid fa-code"></i></span>
+          <span class="card-text-box">
+            <span class="card-title">Web &amp; App Dev</span>
+            <span class="card-sub">Custom Software</span>
+          </span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHY CHOOSE US ============ -->
+<section id="why-choose-us" class="py-20 bg-white">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8 text-center">
+    <span class="badge-pill">Why Choose Us</span>
+    <h2 class="section-title">Reasons Businesses Trust TechAid Technology</h2>
+    <p class="section-subtitle mx-auto">We combine expertise, speed, and affordability to keep your business running smoothly.</p>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="card card-color-hover p-8 text-center" data-aos="fade-up" data-aos-delay="0">
+        <div class="icon-box mx-auto mb-5"><i class="fa-solid fa-headset"></i></div>
+        <h3 class="text-lg mb-2">24/7 Support</h3>
+        <p class="text-gray-500 text-sm">Round-the-clock assistance whenever you need help with your IT systems.</p>
+      </div>
+      <div class="card card-color-hover p-8 text-center" data-aos="fade-up" data-aos-delay="100">
+        <div class="icon-box mx-auto mb-5"><i class="fa-solid fa-certificate"></i></div>
+        <h3 class="text-lg mb-2">Certified Experts</h3>
+        <p class="text-gray-500 text-sm">Our technicians are trained and certified professionals in every field.</p>
+      </div>
+      <div class="card card-color-hover p-8 text-center" data-aos="fade-up" data-aos-delay="200">
+        <div class="icon-box mx-auto mb-5"><i class="fa-solid fa-tags"></i></div>
+        <h3 class="text-lg mb-2">Affordable Pricing</h3>
+        <p class="text-gray-500 text-sm">Quality IT services that fit your budget without hidden costs.</p>
+      </div>
+      <div class="card card-color-hover p-8 text-center" data-aos="fade-up" data-aos-delay="300">
+        <div class="icon-box mx-auto mb-5"><i class="fa-solid fa-bolt"></i></div>
+        <h3 class="text-lg mb-2">Fast Response</h3>
+        <p class="text-gray-500 text-sm">Quick turnaround time to minimize downtime for your business.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICES PREVIEW ============ -->
+<section id="home-services" class="py-20 bg-primary-light">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8 text-center">
+    <span class="badge-pill bg-white">Our Services</span>
+    <h2 class="section-title">What We Offer</h2>
+    <p class="section-subtitle mx-auto">Complete IT services under one roof — from support to software.</p>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+
+      <div class="card card-color-hover p-7 text-left" data-aos="fade-up">
+        <div class="icon-box mb-5"><i class="fa-solid fa-headset"></i></div>
+        <h3 class="text-lg mb-2">IT Support & Helpdesk</h3>
+        <p class="text-gray-500 text-sm mb-4">Reliable IT support for your daily business operations.</p>
+        <a href="services" class="text-primary font-semibold text-sm">Learn More <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+
+      <div class="card card-color-hover p-7 text-left" data-aos="fade-up" data-aos-delay="50">
+        <div class="icon-box mb-5"><i class="fa-solid fa-network-wired"></i></div>
+        <h3 class="text-lg mb-2">Network Setup</h3>
+        <p class="text-gray-500 text-sm mb-4">Design, install and configure reliable wired/wireless networks.</p>
+        <a href="services" class="text-primary font-semibold text-sm">Learn More <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+
+      <div class="card card-color-hover p-7 text-left" data-aos="fade-up" data-aos-delay="100">
+        <div class="icon-box mb-5"><i class="fa-solid fa-server"></i></div>
+        <h3 class="text-lg mb-2">Server Configuration</h3>
+        <p class="text-gray-500 text-sm mb-4">Setup, manage and secure your on-premise or cloud servers.</p>
+        <a href="services" class="text-primary font-semibold text-sm">Learn More <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+
+      <div class="card card-color-hover p-7 text-left" data-aos="fade-up" data-aos-delay="150">
+        <div class="icon-box mb-5"><i class="fa-solid fa-video"></i></div>
+        <h3 class="text-lg mb-2">CCTV Installation</h3>
+        <p class="text-gray-500 text-sm mb-4">Professional CCTV installation and remote monitoring solutions.</p>
+        <a href="services" class="text-primary font-semibold text-sm">Learn More <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+
+      <div class="card card-color-hover p-7 text-left" data-aos="fade-up" data-aos-delay="200">
+        <div class="icon-box mb-5"><i class="fa-solid fa-fingerprint"></i></div>
+        <h3 class="text-lg mb-2">Access Control</h3>
+        <p class="text-gray-500 text-sm mb-4">Secure your premises with smart access control systems.</p>
+        <a href="services" class="text-primary font-semibold text-sm">Learn More <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+
+      <div class="card card-color-hover p-7 text-left" data-aos="fade-up" data-aos-delay="250">
+        <div class="icon-box mb-5"><i class="fa-solid fa-code"></i></div>
+        <h3 class="text-lg mb-2">Website Design</h3>
+        <p class="text-gray-500 text-sm mb-4">Modern, responsive websites that convert visitors into customers.</p>
+        <a href="services" class="text-primary font-semibold text-sm">Learn More <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+
+      <div class="card card-color-hover p-7 text-left" data-aos="fade-up" data-aos-delay="300">
+        <div class="icon-box mb-5"><i class="fa-solid fa-mobile-screen"></i></div>
+        <h3 class="text-lg mb-2">App Development</h3>
+        <p class="text-gray-500 text-sm mb-4">Custom mobile apps for Android & iOS to grow your business.</p>
+        <a href="services" class="text-primary font-semibold text-sm">Learn More <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+
+      <div class="card p-7 text-left bg-primary text-white" data-aos="fade-up" data-aos-delay="350">
+        <div class="icon-box mb-5 !bg-white/20 !text-white"><i class="fa-solid fa-arrow-right"></i></div>
+        <h3 class="text-lg mb-2 text-white">Need Something Else?</h3>
+        <p class="text-white/85 text-sm mb-4">Tell us your requirement and we'll tailor a solution for you.</p>
+        <a href="contact" class="text-white font-semibold text-sm">Contact Us <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ WORKING PROCESS ============ -->
+<section class="py-20 bg-white">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8 text-center">
+    <span class="badge-pill">Our Working Process</span>
+    <h2 class="section-title">Simple Steps. Reliable Results.</h2>
+    <p class="section-subtitle mx-auto">We keep every project clear, collaborative, and focused on your business goals.</p>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 text-left">
+      <div class="card card-color-hover p-7" data-aos="fade-up">
+        <div class="icon-box mb-5"><i class="fa-solid fa-comments"></i></div>
+        <span class="process-step">01</span>
+        <h3 class="text-lg mb-2">Understand</h3>
+        <p class="text-gray-500 text-sm">We listen to your needs, challenges, and business goals.</p>
+      </div>
+      <div class="card card-color-hover p-7" data-aos="fade-up" data-aos-delay="100">
+        <div class="icon-box mb-5"><i class="fa-solid fa-pen-ruler"></i></div>
+        <span class="process-step">02</span>
+        <h3 class="text-lg mb-2">Plan</h3>
+        <p class="text-gray-500 text-sm">We prepare a practical solution with clear scope and pricing.</p>
+      </div>
+      <div class="card card-color-hover p-7" data-aos="fade-up" data-aos-delay="200">
+        <div class="icon-box mb-5"><i class="fa-solid fa-screwdriver-wrench"></i></div>
+        <span class="process-step">03</span>
+        <h3 class="text-lg mb-2">Implement</h3>
+        <p class="text-gray-500 text-sm">Our team delivers and configures your solution with care.</p>
+      </div>
+      <div class="card card-color-hover p-7" data-aos="fade-up" data-aos-delay="300">
+        <div class="icon-box mb-5"><i class="fa-solid fa-headset"></i></div>
+        <span class="process-step">04</span>
+        <h3 class="text-lg mb-2">Support</h3>
+        <p class="text-gray-500 text-sm">We stay available to keep your technology running smoothly.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section class="py-20 bg-white">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8 text-center">
+    <span class="badge-pill">Testimonials</span>
+    <h2 class="section-title">What Our Clients Say</h2>
+    <p class="section-subtitle mx-auto">Real feedback from businesses we've helped grow.</p>
+
+    <div class="grid md:grid-cols-3 gap-6 text-left">
+      <div class="testimonial-card" data-aos="fade-up">
+        <div class="stars mb-4"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+        <p class="text-gray-600 mb-5">"TechAid Technology set up our entire office network and CCTV system. Fast, professional, and affordable. Highly recommended!"</p>
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 rounded-full bg-primary-light flex items-center justify-center text-primary font-bold">SI</div>
+          <div>
+            <h4 class="font-semibold">Shariful Islam</h4>
+            <p class="text-sm text-gray-500">CEO, farmshousebd</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card" data-aos="fade-up" data-aos-delay="100">
+        <div class="stars mb-4"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+        <p class="text-gray-600 mb-5">"Their IT support team is always available. Downtime is now zero for our company. Great service!"</p>
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 rounded-full bg-primary-light flex items-center justify-center text-primary font-bold">NR</div>
+          <div>
+            <h4 class="font-semibold">Naymur Rahman</h4>
+            <p class="text-sm text-gray-500">CEO, Softxmind</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card" data-aos="fade-up" data-aos-delay="200">
+        <div class="stars mb-4"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+        <p class="text-gray-600 mb-5">"They built our company website and mobile app. Excellent quality and delivered on time. Thank you TechAid Technology!"</p>
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 rounded-full bg-primary-light flex items-center justify-center text-primary font-bold">TH</div>
+          <div>
+            <h4 class="font-semibold">Tutul Hassan</h4>
+            <p class="text-sm text-gray-500">CEO, Connect Express BD</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA BANNER ============ -->
+<section class="hero-gradient py-16 text-white">
+  <div class="max-w-5xl mx-auto px-5 lg:px-8 text-center" data-aos="zoom-in">
+    <h2 class="text-3xl md:text-4xl font-poppins font-bold mb-4">Ready to upgrade your IT infrastructure?</h2>
+    <p class="text-white/85 mb-8 max-w-2xl mx-auto">Get a free consultation with our experts and let's build a smarter, safer, faster IT system for your business.</p>
+    <a href="contact" class="btn btn-white">Get Free Consultation <i class="fa-solid fa-arrow-right"></i></a>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer id="footer" class="pt-16 pb-0">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-10 pb-12">
+    <div>
+      <img src="image/techaid-logo-light.png" alt="TechAid Technology" class="h-10 mb-4 footer-logo">
+      <p class="text-white/75 text-sm mb-5">Your trusted IT partner for complete business technology solutions — support, network, security, web and apps.</p>
+      <div class="flex gap-3">
+        <a href="https://www.facebook.com/techsheba24" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="https://www.linkedin.com/company/tech-sheba/" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+      </div>
+    </div>
+
+    <div>
+      <h4 class="footer-title">Quick Links</h4>
+      <ul class="space-y-2 text-sm">
+        <li><a href="./" class="footer-link">Home</a></li>
+        <li><a href="about" class="footer-link">About Us</a></li>
+        <li><a href="services" class="footer-link">Services</a></li>
+        <li><a href="plans" class="footer-link">Plans</a></li>
+        <li><a href="blog" class="footer-link">Blog</a></li>
+        <li><a href="contact" class="footer-link">Contact</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h4 class="footer-title">Our Services</h4>
+      <ul class="space-y-2 text-sm">
+        <li><a href="services" class="footer-link">IT Support & Helpdesk</a></li>
+        <li><a href="services" class="footer-link">Network Setup</a></li>
+        <li><a href="services" class="footer-link">Server Configuration</a></li>
+        <li><a href="services" class="footer-link">CCTV Installation</a></li>
+        <li><a href="services" class="footer-link">Access Control</a></li>
+        <li><a href="services" class="footer-link">Web & App Development</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h4 class="footer-title">Contact Info</h4>
+      <!-- এখানে আপনার ঠিকানা, ফোন, ইমেইল পরিবর্তন করুন -->
+      <ul class="space-y-3 text-sm text-white/75 mb-5">
+        <li><i class="fa-solid fa-location-dot text-primary-light mr-2"></i>House no 33, Road no 5, Nikunja 2, Khilkhet 1229, Dhaka.</li>
+        <li><i class="fa-solid fa-phone text-primary-light mr-2"></i><a href="tel:+8801620903488">+880 1620-903488</a></li>
+        <li><i class="fa-solid fa-envelope text-primary-light mr-2"></i><a href="mailto:contact24.techaid@gmail.com">contact24.techaid@gmail.com</a></li>
+      </ul>
+      <form onsubmit="event.preventDefault(); alert('Subscribed!');" class="flex gap-2">
+        <input type="email" placeholder="Your email" required class="newsletter-input flex-1 px-3 py-2 rounded-lg text-sm outline-none">
+        <button type="submit" class="btn btn-primary !py-2 !px-4 text-sm">Go</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="footer-bottom py-5">
+    <div class="max-w-7xl mx-auto px-5 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-3 text-sm text-white/70">
+      <p>© 2026 TechAid Technology. All rights reserved.</p>
+      <p>Designed with <i class="fa-solid fa-heart text-red-400"></i> by TechAid Technology Team</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ FLOATING BUTTONS ============ -->
+<!-- এখানে WhatsApp নাম্বার পরিবর্তন করুন -->
+<a href="https://wa.me/8801620903488" target="_blank" rel="noopener" id="whatsapp-btn" class="floating-btn" aria-label="WhatsApp">
+  <i class="fa-brands fa-whatsapp"></i>
+</a>
+<button id="back-to-top" class="floating-btn" aria-label="Back to top">
+  <i class="fa-solid fa-arrow-up"></i>
+</button>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script src="js/main.js"></script>
+<script>
+  const servicesSection = document.getElementById('home-services');
+  const whyChooseUsSection = document.getElementById('why-choose-us');
+  if (servicesSection && whyChooseUsSection) {
+    whyChooseUsSection.parentNode.insertBefore(servicesSection, whyChooseUsSection);
+  }
+</script>
+<script src="/js/cms.js"></script></body>
+</html>

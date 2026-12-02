@@ -1,0 +1,10 @@
+<svg width="200" height="48" viewBox="0 0 200 48" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tech Sheba Logo">
+  <!-- ===== Tech Sheba Logo (Blue Version - navbar/light background এ ব্যবহার করুন) ===== -->
+  <!-- এখানে হেক্সাগন শেপের রঙ পরিবর্তন করতে fill এর কোড এডিট করুন -->
+  <polygon points="24,2 44,13 44,35 24,46 4,35 4,13" fill="#1554A5"/>
+  <polygon points="24,2 44,13 44,35 24,46 4,35 4,13" fill="none" stroke="#0B2D57" stroke-width="1.5"/>
+  <!-- হেক্সাগনের ভিতরের "N" অক্ষর -->
+  <text x="24" y="32" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">N</text>
+  <!-- এখানে আপনার কোম্পানির নাম পরিবর্তন করুন -->
+  <text x="56" y="31" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="23" font-weight="700" fill="#1554A5">Tech Sheba</text>
+</svg>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<base href="./">
+<title>Blog Article - TechAid Technology</title>
+<meta name="description" content="Read technology insights from the TechAid Technology team.">
+<link rel="icon" type="image/png" href="image/techaid-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script>
+  tailwind.config = { theme: { extend: {
+    colors: { primary: '#1554A5', 'primary-dark': '#0B2D57', 'primary-light': '#E7EFF8' },
+    fontFamily: { poppins: ['Plus Jakarta Sans', 'sans-serif'], inter: ['Manrope', 'sans-serif'] }
+  } } };
+</script>
+</head>
+<body class="font-inter inner-page">
+<header id="navbar">
+  <nav class="max-w-7xl mx-auto px-5 lg:px-8 flex items-center justify-between h-20">
+    <a href="./" class="flex items-center"><img src="image/techaid-logo-dark.png" alt="TechAid Technology Logo" class="h-10 md:h-11 logo-default"><img src="image/techaid-logo-light.png" alt="TechAid Technology Logo" class="h-10 md:h-11 logo-light"></a>
+    <div class="hidden lg:flex items-center gap-8"><a href="./" class="nav-link">Home</a><a href="about" class="nav-link">About</a><a href="services" class="nav-link">Services</a><a href="plans" class="nav-link">Plans</a><a href="blog" class="nav-link">Blog</a>
+      <a href="career" class="nav-link">Career</a><a href="contact" class="nav-link">Contact</a></div>
+    <div class="hidden lg:flex items-center gap-4"><a href="contact" class="btn btn-primary !py-3 !px-6 text-sm">Get Service</a></div>
+    <button id="menu-toggle-btn" class="lg:hidden text-2xl text-primary"><i class="fa-solid fa-bars"></i></button>
+  </nav>
+</header>
+<div id="mobile-overlay"></div>
+<div id="mobile-menu" class="px-6 py-6"><div class="flex items-center justify-between mb-8"><div><img src="image/techaid-logo-dark.png" alt="TechAid Technology Logo" class="h-9 logo-default"><img src="image/techaid-logo-light.png" alt="TechAid Technology Logo" class="h-9 logo-light"></div><button id="menu-close-btn" class="text-2xl text-gray-500"><i class="fa-solid fa-xmark"></i></button></div><a href="./" class="mobile-nav-link">Home</a><a href="about" class="mobile-nav-link">About</a><a href="services" class="mobile-nav-link">Services</a><a href="plans" class="mobile-nav-link">Plans</a><a href="blog" class="mobile-nav-link">Blog</a>
+  <a href="career" class="mobile-nav-link">Career</a><a href="contact" class="mobile-nav-link">Contact</a><a href="contact" class="btn btn-primary w-full mt-6">Get Service</a></div>
+
+<section class="page-banner page-banner-blog text-white py-16"><div class="max-w-7xl mx-auto px-5 lg:px-8 relative z-10 text-center"><h1 id="article-banner-title" class="text-4xl md:text-5xl font-poppins font-bold mb-3">Blog Article</h1><p class="breadcrumb-item"><a href="./" class="hover:text-white">Home</a><span class="mx-2">/</span><a href="blog" class="hover:text-white">Blog</a><span class="mx-2">/</span><span class="breadcrumb-item current">Article</span></p></div></section>
+
+<main class="py-20 bg-white"><div class="max-w-7xl mx-auto px-5 lg:px-8 grid lg:grid-cols-[minmax(0,1fr)_320px] gap-12 items-start"><article data-aos="fade-up"><img id="article-image" class="blog-post-hero mb-10" src="" alt=""><div class="flex flex-wrap items-center gap-3 text-sm mb-4"><span id="article-category" class="badge-pill !mb-0"></span><span id="article-read-time" class="text-gray-500"></span></div><h2 id="article-title" class="section-title"></h2><div id="article-content" class="blog-post-content mt-8"></div><div class="mt-10 flex flex-wrap gap-4"><a href="contact" class="btn btn-primary">Discuss This Topic <i class="fa-solid fa-arrow-right"></i></a><a href="blog" class="btn btn-outline-blue">Back to Blog</a></div></article><aside class="lg:sticky lg:top-28"><div class="bg-primary-light rounded-2xl p-6"><span class="badge-pill bg-white">Explore More</span><h2 class="text-2xl font-poppins font-bold text-primary-dark mb-5">Other Articles</h2><div id="related-articles" class="space-y-4"></div></div></aside></div></main>
+
+<section class="hero-gradient py-16 text-white"><div class="max-w-5xl mx-auto px-5 lg:px-8 text-center"><h2 class="text-3xl md:text-4xl font-poppins font-bold mb-4">Need help with your IT?</h2><p class="text-white/85 mb-8">Our team can turn practical advice into a solution for your business.</p><a href="contact" class="btn btn-white">Talk to Our Team <i class="fa-solid fa-arrow-right"></i></a></div></section>
+<footer id="footer" class="pt-16 pb-0"><div class="max-w-7xl mx-auto px-5 lg:px-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-10 pb-12"><div><img src="image/techaid-logo-light.png" alt="TechAid Technology" class="h-10 mb-4 footer-logo"><p class="text-white/75 text-sm">Your trusted IT partner for complete business technology solutions.</p></div><div><h4 class="footer-title">Quick Links</h4><ul class="space-y-2 text-sm"><li><a href="./" class="footer-link">Home</a></li><li><a href="about" class="footer-link">About Us</a></li><li><a href="services" class="footer-link">Services</a></li><li><a href="plans" class="footer-link">Plans</a></li><li><a href="blog" class="footer-link">Blog</a></li><li><a href="contact" class="footer-link">Contact</a></li></ul></div><div><h4 class="footer-title">Our Services</h4><ul class="space-y-2 text-sm"><li><a href="services" class="footer-link">IT Support & Helpdesk</a></li><li><a href="services" class="footer-link">Network Setup</a></li><li><a href="services" class="footer-link">CCTV Installation</a></li></ul></div><div><h4 class="footer-title">Contact Info</h4><ul class="space-y-3 text-sm text-white/75"><li><i class="fa-solid fa-location-dot text-primary-light mr-2"></i>House no 33, Road no 5, Nikunja 2, Khilkhet 1229, Dhaka.</li><li><i class="fa-solid fa-phone text-primary-light mr-2"></i><a href="tel:+8801620903488">+880 1620-903488</a></li><li><i class="fa-solid fa-envelope text-primary-light mr-2"></i><a href="mailto:contact24.techaid@gmail.com">contact24.techaid@gmail.com</a></li></ul></div></div><div class="footer-bottom py-5"><div class="max-w-7xl mx-auto px-5 lg:px-8 text-center text-sm text-white/70"><p>© 2026 TechAid Technology. All rights reserved.</p></div></div></footer>
+<a href="https://wa.me/8801620903488" target="_blank" rel="noopener" id="whatsapp-btn" class="floating-btn" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a><button id="back-to-top" class="floating-btn" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script><script src="js/main.js"></script>
+<script>
+  const articles = {
+    infrastructure: { category: 'Infrastructure', time: '5 min read', title: 'How Reliable IT Infrastructure Keeps Businesses Moving', image: 'image/IT%20Infrastructure.jpg', paragraphs: ['Reliable IT infrastructure is the quiet foundation of a productive business. When servers, networks, backups, and user devices work together, teams can focus on customers instead of technical interruptions.', 'The strongest setup starts with an inventory of devices and business-critical applications. From there, regular monitoring, planned maintenance, and tested backups reduce the risk of downtime and make problems easier to solve.', 'A trusted IT partner can help you build the right balance of onsite systems, cloud services, security controls, and responsive support as your business grows.'] },
+    security: { category: 'Cybersecurity', time: '6 min read', title: 'Simple Security Habits Every Office Needs', image: 'image/security.jpg', paragraphs: ['Security is not only a technical product. It is a daily practice shared by every person who uses company devices, accounts, and data.', 'Start with strong unique passwords, multi-factor authentication, timely software updates, and clear access permissions. Team members should also know how to recognize suspicious links, attachments, and urgent payment requests.', 'Regular backups, endpoint protection, and short security training sessions turn these habits into a dependable layer of protection for the whole business.'] },
+    website: { category: 'Digital Growth', time: '4 min read', title: 'When Your Business Should Invest in a Custom Website', image: 'image/Custom%20Website.jpg', paragraphs: ['A website should do more than display a phone number. It should explain your value, build trust, answer common questions, and make it easy for the right customer to take the next step.', 'If your current site is slow, difficult to update, hard to use on mobile, or disconnected from your business goals, a custom rebuild can create measurable improvements.', 'The best projects begin with your audience and workflow. Clear content, accessible design, fast performance, and useful integrations make a website a practical growth tool.'] },
+    network: { category: 'Networking', time: '5 min read', title: 'Building a Network That Can Grow With You', image: 'image/Networking.jpg', paragraphs: ['A growing business needs a network that can handle more people, devices, locations, and cloud services without becoming fragile.', 'Good planning covers wired and wireless coverage, reliable equipment, segmentation, security, and documentation. Monitoring also helps identify congestion or failing hardware before users feel the impact.', 'Designing for growth may cost a little more at the beginning, but it avoids repeated disruption and gives your team a stable platform for new tools.'] },
+    cctv: { category: 'Business Security', time: '4 min read', title: 'Choosing the Right CCTV Setup for Your Workplace', image: 'image/CCTV.png', paragraphs: ['Effective CCTV starts with the questions you need the system to answer: which areas need coverage, how much detail is required, and who needs remote access?', 'Camera placement, lighting, storage capacity, network reliability, and privacy all matter. A system should be easy to monitor and maintain, not simply installed and forgotten.', 'Professional planning helps you choose the right mix of cameras, recording hardware, alerts, and mobile access for your premises and budget.'] },
+    app: { category: 'Software', time: '7 min read', title: 'From Business Idea to Useful Mobile App', image: 'image/Useful%20Mobile%20App.jpg', paragraphs: ['A useful app begins with a clear problem. Before development starts, define who will use it, what task it improves, and how success will be measured.', 'A focused first version can validate the idea quickly. Good product planning then turns feedback into a roadmap for integrations, performance improvements, and new features.', 'From interface design to API security and store deployment, an experienced development team can keep the project focused and ready for real-world use.'] }
+  };
+  const routeSegments = window.location.pathname.split('/').filter(Boolean);
+  const requestedKey = routeSegments[0] === 'blog'
+    ? routeSegments[1]
+    : new URLSearchParams(window.location.search).get('article');
+  const key = articles[requestedKey] ? requestedKey : 'infrastructure';
+  const article = articles[key];
+  document.title = article.title + ' - TechAid Technology';
+  document.getElementById('article-banner-title').textContent = article.category;
+  document.getElementById('article-image').src = article.image;
+  document.getElementById('article-image').alt = article.title;
+  document.getElementById('article-category').textContent = article.category;
+  document.getElementById('article-read-time').textContent = article.time;
+  document.getElementById('article-title').textContent = article.title;
+  document.getElementById('article-content').innerHTML = article.paragraphs.map(function (paragraph) { return '<p>' + paragraph + '</p>'; }).join('');
+  document.getElementById('related-articles').innerHTML = Object.keys(articles)
+    .filter(function (articleKey) { return articleKey !== key; })
+    .map(function (articleKey) {
+      const relatedArticle = articles[articleKey];
+      return '<a href="/blog/' + articleKey + '" class="group flex gap-3 items-center border-b border-primary/10 pb-4 last:border-0 last:pb-0">' +
+        '<img src="' + relatedArticle.image + '" alt="" class="w-20 h-16 rounded-lg object-cover shrink-0">' +
+        '<span><span class="block text-xs text-primary font-semibold mb-1">' + relatedArticle.category + '</span><span class="block text-sm font-semibold text-primary-dark group-hover:text-primary transition-colors">' + relatedArticle.title + '</span></span></a>';
+    }).join('');
+</script>
+<script src="/js/blog-post.js"></script><script src="/js/cms.js"></script></body>
+</html>

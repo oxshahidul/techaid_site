@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Career - TechAid Technology</title>
+<meta name="description" content="Join TechAid Technology. Explore open IT, networking, CCTV, and software development positions in Dhaka, Bangladesh.">
+
+<link rel="icon" type="image/png" href="image/techaid-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=2">
+
+<script>
+  tailwind.config = {
+    theme: { extend: {
+      colors: { primary: '#1554A5', 'primary-dark': '#0B2D57', 'primary-light': '#E7EFF8' },
+      fontFamily: { poppins: ['Plus Jakarta Sans', 'sans-serif'], inter: ['Manrope', 'sans-serif'] }
+    }}
+  }
+</script>
+</head>
+<body class="font-inter inner-page">
+
+<!-- ============ NAVBAR ============ -->
+<header id="navbar">
+  <nav class="max-w-7xl mx-auto px-5 lg:px-8 flex items-center justify-between h-20">
+    <a href="./" class="flex items-center">
+      <img src="image/techaid-logo-dark.png" alt="TechAid Technology Logo" class="h-10 md:h-11 logo-default">
+      <img src="image/techaid-logo-light.png" alt="TechAid Technology Logo" class="h-10 md:h-11 logo-light">
+    </a>
+    <div class="hidden lg:flex items-center gap-8">
+      <a href="./" class="nav-link">Home</a>
+      <a href="about" class="nav-link">About</a>
+      <a href="services" class="nav-link">Services</a>
+      <a href="plans" class="nav-link">Plans</a>
+      <a href="blog" class="nav-link">Blog</a>
+      <a href="career" class="nav-link active">Career</a>
+      <a href="contact" class="nav-link">Contact</a>
+    </div>
+    <div class="hidden lg:flex items-center gap-4">
+      <a href="contact" class="btn btn-primary !py-3 !px-6 text-sm">Get Service</a>
+    </div>
+    <button id="menu-toggle-btn" class="lg:hidden text-2xl text-primary"><i class="fa-solid fa-bars"></i></button>
+  </nav>
+</header>
+
+<div id="mobile-overlay"></div>
+<div id="mobile-menu" class="px-6 py-6">
+  <div class="flex items-center justify-between mb-8">
+    <img src="image/techaid-logo-dark.png" alt="TechAid Technology Logo" class="h-9 logo-default">
+    <img src="image/techaid-logo-light.png" alt="TechAid Technology Logo" class="h-9 logo-light">
+    <button id="menu-close-btn" class="text-2xl text-gray-500"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+  <a href="./" class="mobile-nav-link">Home</a>
+  <a href="about" class="mobile-nav-link">About</a>
+  <a href="services" class="mobile-nav-link">Services</a>
+  <a href="plans" class="mobile-nav-link">Plans</a>
+  <a href="blog" class="mobile-nav-link">Blog</a>
+  <a href="career" class="mobile-nav-link active">Career</a>
+  <a href="contact" class="mobile-nav-link">Contact</a>
+  <a href="contact" class="btn btn-primary w-full mt-6">Get Service</a>
+</div>
+
+<!-- ============ PAGE BANNER ============ -->
+<section class="page-banner text-white py-20 relative overflow-hidden" style="background-image: linear-gradient(135deg, rgba(11, 45, 87, 0.85), rgba(6, 23, 52, 0.88)), url('image/carrer.jpg'); background-size: cover; background-position: center;">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8 relative z-10 text-center">
+    <h1 class="text-4xl md:text-5xl font-poppins font-bold mb-3">Careers at TechAid Technology</h1>
+    <p class="text-white/80 max-w-2xl mx-auto mb-4">Build the future of reliable IT infrastructure, networking, security, and software solutions with our growing team.</p>
+    <p class="breadcrumb-item"><a href="./" class="hover:text-white">Home</a> <span class="mx-2">/</span> <span class="breadcrumb-item current">Career</span></p>
+  </div>
+</section>
+
+<!-- ============ CAREER ACTION BUTTONS ============ -->
+<section class="py-8 bg-white border-b border-gray-100">
+  <div class="max-w-3xl mx-auto px-5 flex flex-wrap items-center justify-center gap-4">
+    <button type="button" id="btn-find-jobs" class="btn btn-primary !py-3.5 !px-7 text-sm flex items-center gap-2 shadow-md">
+      <i class="fa-solid fa-briefcase"></i> Find Current Job
+    </button>
+    <button type="button" id="btn-direct-apply" class="btn bg-slate-100 text-primary-dark hover:bg-primary-light !py-3.5 !px-7 text-sm flex items-center gap-2 font-semibold rounded-xl transition">
+      <i class="fa-solid fa-paper-plane"></i> Direct Apply
+    </button>
+  </div>
+</section>
+
+<!-- ============ WHY JOIN US ============ -->
+<section class="py-16 bg-white">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8">
+    <div class="text-center max-w-2xl mx-auto mb-12" data-aos="fade-up">
+      <span class="badge-pill mb-3">Life at TechAid</span>
+      <h2 class="text-3xl md:text-4xl font-poppins font-bold text-primary-dark">Why Work With Us?</h2>
+    </div>
+    <div class="grid md:grid-cols-3 gap-8">
+      <div class="p-7 rounded-2xl border border-gray-100 bg-slate-50/70" data-aos="fade-up">
+        <div class="w-12 h-12 rounded-xl bg-primary-light text-primary flex items-center justify-center text-xl mb-4"><i class="fa-solid fa-rocket"></i></div>
+        <h3 class="text-xl font-poppins font-bold text-primary-dark mb-2">Growth &amp; Learning</h3>
+        <p class="text-gray-600 text-sm leading-relaxed">Hands-on experience with enterprise servers, cloud systems, networking, and modern web technologies.</p>
+      </div>
+      <div class="p-7 rounded-2xl border border-gray-100 bg-slate-50/70" data-aos="fade-up" data-aos-delay="100">
+        <div class="w-12 h-12 rounded-xl bg-primary-light text-primary flex items-center justify-center text-xl mb-4"><i class="fa-solid fa-people-group"></i></div>
+        <h3 class="text-xl font-poppins font-bold text-primary-dark mb-2">Collaborative Culture</h3>
+        <p class="text-gray-600 text-sm leading-relaxed">Work alongside supportive engineers and specialists who value ownership, clarity, and teamwork.</p>
+      </div>
+      <div class="p-7 rounded-2xl border border-gray-100 bg-slate-50/70" data-aos="fade-up" data-aos-delay="200">
+        <div class="w-12 h-12 rounded-xl bg-primary-light text-primary flex items-center justify-center text-xl mb-4"><i class="fa-solid fa-shield-halved"></i></div>
+        <h3 class="text-xl font-poppins font-bold text-primary-dark mb-2">Impactful Projects</h3>
+        <p class="text-gray-600 text-sm leading-relaxed">Deliver mission-critical IT infrastructure and security solutions for businesses across Bangladesh.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ OPEN POSITIONS ============ -->
+<section id="open-positions-section" class="py-16 bg-slate-50">
+  <div class="max-w-5xl mx-auto px-5 lg:px-8">
+    <div class="text-center max-w-2xl mx-auto mb-10" data-aos="fade-up">
+      <span class="badge-pill mb-3">Openings</span>
+      <h2 class="text-3xl md:text-4xl font-poppins font-bold text-primary-dark">Current Open Positions</h2>
+    </div>
+
+    <div id="jobs-list" class="space-y-4">
+      <div class="bg-white p-8 rounded-2xl border border-gray-100 text-center text-gray-500 text-sm">
+        <i class="fa-solid fa-spinner fa-spin mr-2 text-primary"></i> Loading open positions...
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ JOB APPLICATION FORM ============ -->
+<section id="apply-form-section" class="py-16 bg-white hidden">
+  <div class="max-w-3xl mx-auto px-5 lg:px-8">
+    <div class="text-center max-w-xl mx-auto mb-10">
+      <span class="badge-pill mb-3">Apply Online</span>
+      <h2 class="text-3xl md:text-4xl font-poppins font-bold text-primary-dark">Job Application Form</h2>
+      <p class="text-gray-600 text-sm mt-2">Fill out the form below to apply for an open position or submit a general application.</p>
+    </div>
+
+    <form id="career-apply-form" class="bg-slate-50 p-6 md:p-8 rounded-2xl border border-gray-100 shadow-sm space-y-5" enctype="multipart/form-data">
+      <input type="hidden" name="job_id" id="apply-job-id" value="">
+
+      <div class="grid md:grid-cols-2 gap-5">
+        <div>
+          <label class="block text-xs font-semibold text-gray-700 mb-1.5">Full Name *</label>
+          <input type="text" name="name" required placeholder="Your full name" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-primary focus:outline-none text-sm bg-white">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-gray-700 mb-1.5">Email Address *</label>
+          <input type="email" name="email" required placeholder="you@example.com" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-primary focus:outline-none text-sm bg-white">
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-5">
+        <div>
+          <label class="block text-xs font-semibold text-gray-700 mb-1.5">Phone Number *</label>
+          <input type="tel" name="phone" required placeholder="+880 1XXX-XXXXXX" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-primary focus:outline-none text-sm bg-white">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-gray-700 mb-1.5">Position Applying For *</label>
+          <select name="position" id="apply-position" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-primary focus:outline-none text-sm bg-white">
+            <option value="IT Support Engineer">IT Support Engineer</option>
+            <option value="Network & CCTV Technician">Network &amp; CCTV Technician</option>
+            <option value="Web & App Developer">Web &amp; App Developer</option>
+            <option value="General Application">General Application</option>
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-xs font-semibold text-gray-700 mb-1.5">Upload CV / Resume (PDF, DOC, DOCX — Max 5MB)</label>
+        <input type="file" name="resume" accept=".pdf,.doc,.docx" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm bg-white">
+      </div>
+
+      <div>
+        <label class="block text-xs font-semibold text-gray-700 mb-1.5">Cover Letter / Experience</label>
+        <textarea name="cover_letter" rows="4" placeholder="Tell us briefly about your skills and experience..." class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-primary focus:outline-none text-sm bg-white"></textarea>
+      </div>
+
+      <div id="apply-feedback" class="hidden text-sm font-medium p-3.5 rounded-xl"></div>
+
+      <button type="submit" id="apply-submit-btn" class="btn btn-primary w-full !py-3.5 text-sm font-semibold">
+        Submit Application <i class="fa-solid fa-paper-plane ml-2"></i>
+      </button>
+    </form>
+  </div>
+</section>
+
+<script>
+  const btnFindJobs = document.getElementById('btn-find-jobs');
+  const btnDirectApply = document.getElementById('btn-direct-apply');
+  const jobsSection = document.getElementById('open-positions-section');
+  const applySection = document.getElementById('apply-form-section');
+
+  function showJobsTab() {
+    jobsSection.classList.remove('hidden');
+    applySection.classList.add('hidden');
+    btnFindJobs.classList.add('btn-primary');
+    btnFindJobs.classList.remove('bg-slate-100', 'text-primary-dark');
+    btnDirectApply.classList.remove('btn-primary');
+    btnDirectApply.classList.add('bg-slate-100', 'text-primary-dark');
+    jobsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function showApplyTab() {
+    applySection.classList.remove('hidden');
+    jobsSection.classList.add('hidden');
+    btnDirectApply.classList.add('btn-primary');
+    btnDirectApply.classList.remove('bg-slate-100', 'text-primary-dark');
+    btnFindJobs.classList.remove('btn-primary');
+    btnFindJobs.classList.add('bg-slate-100', 'text-primary-dark');
+    applySection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function selectJobForApply(title, jobId) {
+    const select = document.getElementById('apply-position');
+    let found = false;
+    for (const opt of select.options) {
+      if (opt.value === title) { found = true; break; }
+    }
+    if (!found) {
+      const opt = document.createElement('option');
+      opt.value = title;
+      opt.textContent = title;
+      select.prepend(opt);
+    }
+    select.value = title;
+    document.getElementById('apply-job-id').value = jobId || '';
+    showApplyTab();
+  }
+
+  btnFindJobs.addEventListener('click', showJobsTab);
+  btnDirectApply.addEventListener('click', showApplyTab);
+
+  // Load jobs from backend API
+  function renderJobs(jobs) {
+    const list = document.getElementById('jobs-list');
+    list.innerHTML = '';
+    if (!jobs || jobs.length === 0) {
+      list.innerHTML = `
+        <div class="bg-white p-10 rounded-2xl border border-gray-100 text-center space-y-3">
+          <div class="w-12 h-12 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mx-auto text-xl"><i class="fa-solid fa-briefcase"></i></div>
+          <h3 class="text-lg font-poppins font-bold text-primary-dark">No Job Available</h3>
+          <p class="text-gray-500 text-sm">There are no open positions at the moment. You can still submit your CV using <strong>Direct Apply</strong>.</p>
+          <button type="button" onclick="showApplyTab()" class="btn btn-primary !py-2.5 !px-6 text-sm mt-2">Direct Apply</button>
+        </div>`;
+      return;
+    }
+
+    jobs.forEach(job => {
+      const workMode = job.work_mode || 'On-site';
+      const empType = job.employment_type || 'Permanent';
+      const schedule = job.schedule_type || job.job_type || 'Full-time';
+      const card = document.createElement('div');
+      card.className = 'bg-white p-6 md:p-7 rounded-2xl border border-gray-200/80 shadow-sm hover:shadow-md hover:border-primary/30 transition flex flex-col md:flex-row md:items-center justify-between gap-5';
+      card.innerHTML = `
+        <div class="space-y-2.5">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-semibold text-primary bg-primary-light px-3 py-1 rounded-full">${job.department || 'Engineering'}</span>
+            <span class="text-xs font-semibold text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full">${empType}</span>
+            <span class="text-xs font-semibold text-sky-700 bg-sky-50 px-3 py-1 rounded-full">${workMode}</span>
+            <span class="text-xs font-semibold text-amber-700 bg-amber-50 px-3 py-1 rounded-full">${schedule}</span>
+          </div>
+          <h3 class="text-xl font-poppins font-bold text-primary-dark">${job.title}</h3>
+          <p class="text-sm text-gray-600 leading-relaxed max-w-2xl">${job.description || ''}</p>
+          <p class="text-xs text-gray-500 pt-1"><i class="fa-solid fa-location-dot mr-1.5 text-primary"></i>${job.location || 'Dhaka, Bangladesh'}</p>
+        </div>
+        <button type="button" class="btn btn-primary !py-2.5 !px-6 text-sm shrink-0 self-start md:self-center">Apply Now <i class="fa-solid fa-arrow-right ml-1.5"></i></button>
+      `;
+      card.querySelector('button').addEventListener('click', () => selectJobForApply(job.title, job.id));
+      list.appendChild(card);
+    });
+  }
+
+  fetch('career-api.php')
+    .then(r => r.json())
+    .then(data => {
+      if (!data.ok || !Array.isArray(data.jobs)) {
+        renderJobs([]);
+        return;
+      }
+      renderJobs(data.jobs);
+
+      const select = document.getElementById('apply-position');
+      select.innerHTML = '';
+      data.jobs.forEach(job => {
+        const opt = document.createElement('option');
+        opt.value = job.title;
+        opt.textContent = job.title;
+        select.appendChild(opt);
+      });
+      const gen = document.createElement('option');
+      gen.value = 'General Application';
+      gen.textContent = 'General Application';
+      select.appendChild(gen);
+    })
+    .catch(() => renderJobs([]));
+
+  // Submit application form
+  document.getElementById('career-apply-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const form = e.target;
+    const btn = document.getElementById('apply-submit-btn');
+    const feedback = document.getElementById('apply-feedback');
+    btn.disabled = true;
+    btn.textContent = 'Submitting...';
+    feedback.className = 'hidden text-sm font-medium p-3.5 rounded-xl';
+
+    try {
+      const res = await fetch('career-api.php', { method: 'POST', body: new FormData(form) });
+      const data = await res.json();
+      if (data.ok) {
+        feedback.textContent = data.message || 'Application submitted successfully!';
+        feedback.className = 'text-sm font-medium p-3.5 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200';
+        form.reset();
+      } else {
+        feedback.textContent = data.error || 'Submission failed. Please try again.';
+        feedback.className = 'text-sm font-medium p-3.5 rounded-xl bg-rose-50 text-rose-700 border border-rose-200';
+      }
+    } catch {
+      feedback.textContent = 'Network error. Please try again.';
+      feedback.className = 'text-sm font-medium p-3.5 rounded-xl bg-rose-50 text-rose-700 border border-rose-200';
+    } finally {
+      btn.disabled = false;
+      btn.innerHTML = 'Submit Application <i class="fa-solid fa-paper-plane ml-2"></i>';
+    }
+  });
+</script>
+
+<!-- ============ FOOTER ============ -->
+<footer id="footer" class="pt-16 pb-0">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-10 pb-12">
+    <div>
+      <img src="image/techaid-logo-light.png" alt="TechAid Technology Logo" class="h-11 mb-4">
+      <p class="text-sm text-white/70 mb-5">Reliable, scalable IT solutions for businesses in Bangladesh and beyond.</p>
+    </div>
+    <div>
+      <h4 class="footer-title">Quick Links</h4>
+      <ul class="space-y-2.5 text-sm">
+        <li><a href="./" class="footer-link">Home</a></li>
+        <li><a href="about" class="footer-link">About</a></li>
+        <li><a href="services" class="footer-link">Services</a></li>
+        <li><a href="plans" class="footer-link">Plans</a></li>
+        <li><a href="career" class="footer-link">Career</a></li>
+        <li><a href="contact" class="footer-link">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="footer-title">Services</h4>
+      <ul class="space-y-2.5 text-sm">
+        <li><a href="services" class="footer-link">IT Support &amp; Helpdesk</a></li>
+        <li><a href="services" class="footer-link">Network &amp; Server Setup</a></li>
+        <li><a href="services" class="footer-link">CCTV &amp; Access Control</a></li>
+        <li><a href="services" class="footer-link">Website &amp; App Development</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="footer-title">Contact Info</h4>
+      <ul class="space-y-3 text-sm text-white/75">
+        <li><i class="fa-solid fa-location-dot text-primary-light mr-2"></i>House no 33, Road no 5, Nikunja 2, Khilkhet 1229, Dhaka.</li>
+        <li><i class="fa-solid fa-phone text-primary-light mr-2"></i><a href="tel:+8801620903488">+880 1620-903488</a></li>
+        <li><i class="fa-solid fa-envelope text-primary-light mr-2"></i><a href="mailto:contact24.techaid@gmail.com">contact24.techaid@gmail.com</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom text-center text-xs text-white/60 py-5">
+    &copy; 2026 TechAid Technology. All rights reserved.
+  </div>
+</footer>
+
+<a href="https://wa.me/8801620903488" target="_blank" rel="noopener" id="whatsapp-btn" class="fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full bg-emerald-500 text-white flex items-center justify-center text-2xl shadow-lg hover:bg-emerald-600 transition" aria-label="Chat on WhatsApp">
+  <i class="fa-brands fa-whatsapp"></i>
+</a>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script src="js/main.js"></script>
+<script src="js/cms.js"></script>
+</body>
+</html>
