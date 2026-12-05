@@ -514,6 +514,7 @@ if ($loggedIn && $db !== null) {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <base href="<?= admin_escape(rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '/')), '/') . '/') ?>">
   <title>Admin Panel — TechAid Technology</title>
   <link rel="icon" type="image/x-icon" href="favicon.ico?v=2">
   <link rel="icon" type="image/png" sizes="32x32" href="image/favicon.png?v=2">

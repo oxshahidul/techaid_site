@@ -6,8 +6,10 @@ Options -Indexes
   # Blog article routes
   RewriteRule ^blog/([^/]+)/?$ blog-post.html [L,NC]
 
-  # Admin and API routes
-  RewriteRule ^admin/?$ admin.php [L,NC]
+  # Secure Admin portal route
+  RewriteCond %{THE_REQUEST} \s/+(.*/)?admin(\.php)?[\s?] [NC]
+  RewriteRule ^ - [R=404,L]
+  RewriteRule ^techaid-portal(/login)?/?$ admin.php [L,NC,QSA]
   RewriteRule ^content-api/?$ content-api.php [L,NC]
 
   # Clean extensionless HTML routes (/about, /services, /plans, /blog, /contact)
