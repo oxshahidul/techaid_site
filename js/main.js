@@ -54,7 +54,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
   /* ===== NAVBAR SHADOW ON SCROLL ===== */
   const navbar = document.getElementById('navbar');
-  window.addEventListener('scroll', function () {
+  function updateNavbarOnScroll() {
     if (navbar) {
       if (window.scrollY > 20) {
         navbar.classList.add('shadow-md');
@@ -65,7 +65,9 @@ document.addEventListener('DOMContentLoaded', function () {
         navbar.classList.toggle('navbar-visible', window.scrollY > 80);
       }
     }
-  });
+  }
+  window.addEventListener('scroll', updateNavbarOnScroll);
+  updateNavbarOnScroll();
 
   /* ===== HERO IMAGE SLIDER (হোম পেজে) ===== */
   const heroSlider = document.getElementById('hero-slider');
@@ -172,6 +174,14 @@ document.addEventListener('DOMContentLoaded', function () {
   /* ===== CONTACT FORM VALIDATION (contact.html এ ব্যবহৃত) ===== */
   const contactForm = document.getElementById('contact-form');
 
+  const livePhoneInput = document.getElementById('phone');
+  if (livePhoneInput) {
+    livePhoneInput.addEventListener('input', function () {
+      const cleaned = this.value.replace(/\D/g, '').slice(0, 11);
+      if (this.value !== cleaned) this.value = cleaned;
+    });
+  }
+
   if (contactForm) {
     const formStatus = new URLSearchParams(window.location.search).get('sent');
     const successMessage = document.getElementById('form-success-msg');
@@ -217,7 +227,7 @@ document.addEventListener('DOMContentLoaded', function () {
       // ফোন চেক
       const phoneInput = document.getElementById('phone');
       const phoneError = document.getElementById('phone-error');
-      const phonePattern = /^[0-9+\-\s()]{7,15}$/;
+      const phonePattern = /^01[3-9]\d{8}$/;
       if (!phonePattern.test(phoneInput.value.trim())) {
         phoneInput.classList.add('invalid');
         phoneError.style.display = 'block';

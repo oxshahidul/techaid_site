@@ -6,7 +6,10 @@
 <title>Contact Us - TechAid Technology</title>
 <meta name="description" content="Get in touch with TechAid Technology for IT support, networking, CCTV, and web development services.">
 
-<link rel="icon" type="image/png" href="image/techaid-logo.png">
+<link rel="icon" type="image/x-icon" href="favicon.ico?v=2">
+<link rel="icon" type="image/png" sizes="32x32" href="image/favicon.png?v=2">
+<link rel="icon" type="image/png" sizes="16x16" href="image/favicon-16x16.png?v=2">
+<link rel="apple-touch-icon" sizes="180x180" href="image/apple-touch-icon.png?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com"></script>
@@ -99,8 +102,8 @@
           </div>
           <div>
             <label for="phone" class="block text-sm font-medium mb-1">Phone *</label>
-            <input type="tel" id="phone" name="phone" class="form-input" placeholder="+880 1620-903488" autocomplete="tel" required>
-            <p id="phone-error" class="form-error">Please enter a valid phone number.</p>
+            <input type="tel" id="phone" name="phone" class="form-input" placeholder="01XXXXXXXXX" inputmode="numeric" maxlength="11" pattern="^01[3-9][0-9]{8}$" autocomplete="tel" required>
+            <p id="phone-error" class="form-error">Please enter a valid 11-digit Bangladeshi phone number (e.g. 017XXXXXXXX).</p>
           </div>
         </div>
 

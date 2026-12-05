@@ -6,6 +6,7 @@
 
   const host = document.createElement('div');
   host.id = 'techaid-ai-root';
+  host.style.display = 'none';
   document.body.appendChild(host);
   const shadow = host.attachShadow({ mode: 'open' });
 
@@ -39,7 +40,8 @@
 
   shadow.innerHTML = `
     <style>
-      * { box-sizing: border-box; font-family: 'Manrope', 'Noto Sans Bengali', system-ui, -apple-system, sans-serif; }
+      @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap');
+      * { box-sizing: border-box; font-family: 'Inter', 'Noto Sans Bengali', system-ui, -apple-system, sans-serif; -webkit-font-smoothing: antialiased; }
       .fab {
         position: fixed; bottom: 24px; right: 24px; z-index: 99998;
         width: 58px; height: 58px; border-radius: 50%; border: none; cursor: pointer;
@@ -55,8 +57,8 @@
         box-shadow: 0 0 0 2px rgba(34,197,94,0.35);
       }
       .welcome-card {
-        position: fixed; bottom: 90px; right: 24px; z-index: 99997;
-        width: 400px; max-width: calc(100vw - 32px); max-height: calc(100vh - 185px);
+        position: fixed; bottom: 86px; right: 24px; z-index: 99997;
+        width: 400px; max-width: calc(100vw - 32px); max-height: calc(100vh - 165px);
         background: #fff; border-radius: 18px; border: 1px solid #e2e8f0;
         box-shadow: 0 20px 48px rgba(7,25,54,0.25); overflow: hidden;
         display: none; flex-direction: column;
@@ -64,55 +66,55 @@
       .welcome-card.open { display: flex; }
       .wc-top {
         background: linear-gradient(160deg, #071936 0%, #0B2D57 100%);
-        color: #fff; padding: 16px;
+        color: #fff; padding: 10px 14px;
       }
-      .wc-hdr { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+      .wc-hdr { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
       .wc-brand { display: flex; align-items: center; gap: 10px; }
       .wc-bot-icon {
         width: 34px; height: 34px; border-radius: 10px; background: rgba(0,210,255,0.14);
         border: 1px solid rgba(0,210,255,0.3); color: #00D2FF;
         display: flex; align-items: center; justify-content: center; flex-shrink: 0;
       }
-      .wc-title { font-size: 14px; font-weight: 700; }
-      .wc-sub { font-size: 11px; color: #38bdf8; }
+      .wc-title { font-size: 15px; font-weight: 700; letter-spacing: -0.01em; }
+      .wc-sub { font-size: 12px; color: #38bdf8; }
       .wc-hdr-right { display: flex; align-items: center; gap: 6px; }
       .wc-online {
-        font-size: 10px; font-weight: 700; color: #34d399; background: rgba(16,185,129,0.15);
+        font-size: 11px; font-weight: 700; color: #34d399; background: rgba(16,185,129,0.15);
         border: 1px solid rgba(52,211,153,0.35); padding: 2px 8px; border-radius: 999px;
       }
       .wc-close { background: none; border: none; color: #cbd5e1; font-size: 18px; cursor: pointer; padding: 2px 5px; line-height: 1; }
-      .wc-greet-title { font-size: 16px; font-weight: 800; margin-bottom: 4px; }
-      .wc-msg { font-size: 12px; color: #cbd5e1; line-height: 1.5; white-space: pre-line; }
-      .wc-divider { height: 1px; background: rgba(255,255,255,0.12); margin: 12px 0; }
-      .wc-lang-lbl { font-size: 12px; font-weight: 700; margin-bottom: 8px; color: #e2e8f0; }
-      .wc-langs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+      .wc-greet-title { font-size: 18px; font-weight: 700; line-height: 1.25; letter-spacing: -0.02em; margin-bottom: 3px; }
+      .wc-msg { font-size: 12.5px; color: #e2e8f0; line-height: 1.4; white-space: pre-line; }
+      .wc-divider { height: 1px; background: rgba(255,255,255,0.12); margin: 8px 0; }
+      .wc-lang-lbl { font-size: 12px; font-weight: 600; margin-bottom: 6px; color: #e2e8f0; }
+      .wc-langs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
       .wc-lang-btn {
-        padding: 8px 10px; border-radius: 10px; border: 1px solid rgba(56,189,248,0.35);
-        background: rgba(255,255,255,0.04); font-size: 12px; font-weight: 700; cursor: pointer; color: #fff;
+        padding: 6px 8px; border-radius: 8px; border: 1px solid rgba(56,189,248,0.35);
+        background: rgba(255,255,255,0.04); font-size: 13px; font-weight: 600; cursor: pointer; color: #fff;
         transition: all 0.15s ease;
       }
       .wc-lang-btn:hover { background: rgba(255,255,255,0.1); }
       .wc-lang-btn.active { background: #0284c7; border-color: #38bdf8; }
-      .wc-body { padding: 14px 16px; font-size: 13px; color: #0f172a; background: #fff; max-height: 46vh; overflow-y: auto; }
-      .wc-svc-lbl { font-size: 12px; font-weight: 700; color: #0f172a; margin-bottom: 8px; }
-      .wc-services { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+      .wc-body { padding: 8px 14px 12px; font-size: 13px; color: #0f172a; background: #fff; overflow-y: auto; }
+      .wc-svc-lbl { font-size: 12px; font-weight: 600; color: #334155; margin-bottom: 6px; }
+      .wc-services { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 8px; }
       .wc-svc {
-        padding: 9px 10px; border-radius: 10px; border: 1px solid #e2e8f0; background: #fff;
-        cursor: pointer; text-align: left; font-size: 11px; font-weight: 600; color: #0f172a;
-        display: flex; align-items: center; gap: 7px; transition: all 0.15s ease;
+        padding: 6px 8px; border-radius: 8px; border: 1px solid #e2e8f0; background: #fff;
+        cursor: pointer; text-align: left; font-size: 12px; font-weight: 600; line-height: 1.25; color: #0f172a;
+        display: flex; align-items: center; gap: 6px; transition: all 0.15s ease;
       }
       .wc-svc:hover { border-color: #0284c7; background: #f0f9ff; }
-      .wc-svc-ico { color: #0284c7; flex-shrink: 0; font-size: 13px; }
-      .wc-actions { display: flex; flex-direction: column; gap: 8px; }
+      .wc-svc-ico { color: #0284c7; flex-shrink: 0; font-size: 11px; }
+      .wc-actions { display: flex; flex-direction: row; gap: 8px; align-items: stretch; }
       .btn-primary {
-        width: 100%; padding: 11px; border-radius: 10px; border: none; cursor: pointer;
-        background: #0284c7; color: #fff; font-size: 13px; font-weight: 700;
+        flex: 1; padding: 9px 10px; border-radius: 9px; border: none; cursor: pointer;
+        background: #0284c7; color: #fff; font-size: 13px; font-weight: 600; white-space: nowrap;
       }
       .btn-primary:hover { background: #0369a1; }
       .btn-wa {
-        width: 100%; padding: 9px; border-radius: 10px; border: 1px solid #10b981;
-        background: #ecfdf5; color: #047857; font-size: 12px; font-weight: 700;
-        text-decoration: none; text-align: center; display: block;
+        padding: 9px 12px; border-radius: 9px; border: 1px solid #10b981;
+        background: #ecfdf5; color: #047857; font-size: 13px; font-weight: 600;
+        text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 5px; white-space: nowrap;
       }
       .win {
         position: fixed; bottom: 90px; right: 24px; z-index: 99999;
@@ -145,11 +147,11 @@
       .msg-wrap.user { align-self: flex-end; align-items: flex-end; }
       .msg-wrap.assistant { align-self: flex-start; align-items: flex-start; }
       .bubble {
-        padding: 10px 13px; border-radius: 14px; font-size: 13px; line-height: 1.5; white-space: pre-wrap; word-break: break-word;
+        padding: 11px 14px; border-radius: 14px; font-size: 14.5px; font-weight: 400; line-height: 1.6; letter-spacing: 0.005em; white-space: pre-wrap; word-break: break-word;
       }
       .user .bubble { background: #1554A5; color: #fff; border-bottom-right-radius: 4px; }
-      .assistant .bubble { background: #fff; color: #1e293b; border: 1px solid #e2e8f0; border-bottom-left-radius: 4px; }
-      .ts { font-size: 10px; color: #94a3b8; margin-top: 3px; }
+      .assistant .bubble { background: #fff; color: #0f172a; border: 1px solid #e2e8f0; border-bottom-left-radius: 4px; }
+      .ts { font-size: 12px; color: #64748b; margin-top: 4px; }
       .typing { font-size: 12px; color: #64748b; font-style: italic; padding: 4px 8px; }
       .quick-bar {
         padding: 8px 12px; background: #fff; border-top: 1px solid #e2e8f0;
@@ -202,8 +204,8 @@
         <div class="wc-svc-lbl">Explore Our Services</div>
         <div class="wc-services" id="wc-services"></div>
         <div class="wc-actions">
-          <button type="button" class="btn-primary" id="wc-start">Start a Conversation →</button>
-          <a href="#" target="_blank" rel="noopener noreferrer" class="btn-wa" id="wc-wa">Talk to us on WhatsApp</a>
+          <button type="button" class="btn-primary" id="wc-start">Start Chat →</button>
+          <a href="#" target="_blank" rel="noopener noreferrer" class="btn-wa" id="wc-wa">WhatsApp</a>
         </div>
       </div>
     </div>
@@ -416,9 +418,10 @@
         settings = Object.assign(settings, sessData.settings);
       }
       if (settings.chatbot_enabled === '0') {
-        host.style.display = 'none';
+        host.remove();
         return;
       }
+      host.style.display = '';
       shadow.getElementById('wc-title').textContent = settings.welcome_title || settings.chatbot_name;
       shadow.getElementById('hdr-title').textContent = settings.chatbot_name;
       shadow.getElementById('wc-sub').textContent = settings.chatbot_subtitle;
@@ -438,7 +441,13 @@
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.className = 'wc-svc';
-          btn.innerHTML = '<span class="wc-svc-ico">◆</span><span>' + (s.title || s.name).replace(/</g, '&lt;') + '</span>';
+          const ico = document.createElement('span');
+          ico.className = 'wc-svc-ico';
+          ico.textContent = '◆';
+          const lbl = document.createElement('span');
+          lbl.textContent = s.title || s.name || '';
+          btn.appendChild(ico);
+          btn.appendChild(lbl);
           btn.onclick = () => {
             serviceContext = s.title || s.name;
             const prompt = langMode === 'bn'

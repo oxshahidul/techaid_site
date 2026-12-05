@@ -40,6 +40,30 @@ function build_knowledge_context(PDO $pdo): string
     return $ctx;
 }
 
+function chatbot_generate_ai_reply(PDO $pdo, string $sessionId, string $userMessage, array $history = [], array $options = []): array
+{
+    $provider = 'gemini';
+    try {
+        $stmt = $pdo->prepare("SELECT setting_value FROM chatbot_settings WHERE setting_key = 'ai_provider' LIMIT 1");
+        $stmt->execute();
+        $val = $stmt->fetchColumn();
+        if (is_string($val) && $val !== '') {
+            $provider = strtolower(trim($val));
+        }
+    } catch (Throwable) {
+    }
+
+    if ($provider === 'gemini') {
+        return call_gemini_ai($pdo, $sessionId, $userMessage, $history, $options);
+    }
+
+    return [
+        'ok' => false,
+        'error' => 'Selected AI provider is not yet configured. Please switch to Google Gemini or contact support.',
+        'code' => 'PROVIDER_UNSUPPORTED',
+    ];
+}
+
 function call_gemini_ai(PDO $pdo, string $sessionId, string $userMessage, array $history = [], array $options = []): array
 {
     $apiKey = chatbot_env('GEMINI_API_KEY', '');
@@ -162,6 +186,17 @@ PROMPT;
             $log = $pdo->prepare('INSERT INTO api_usage_logs (session_id, model, status_code, error_message) VALUES (?, ?, ?, ?)');
             $log->execute([$sessionId, $model, $httpCode ?: 500, substr($errMsg, 0, 250)]);
         } catch (Throwable) {
+        }
+        if ($httpCode === 429) {
+            $friendly429 = ($lang === 'bn')
+                ? 'এই মুহূর্তে আমাদের AI সিস্টেমে অনেক রিকোয়েস্ট আসছে। অনুগ্রহ করে কিছুক্ষণ পর আবার চেষ্টা করুন অথবা সরাসরি +880 1620-903488 নম্বরে বা WhatsApp-এ আমাদের এক্সপার্টের সাথে কথা বলুন।'
+                : 'Our AI assistant is currently experiencing high demand. Please try again shortly, or contact our expert directly at +880 1620-903488 or via WhatsApp.';
+            return [
+                'ok' => false,
+                'error' => $friendly429,
+                'api_error_detail' => 'HTTP 429 Quota Exceeded',
+                'code' => 'QUOTA_EXCEEDED',
+            ];
         }
         return [
             'ok' => false,

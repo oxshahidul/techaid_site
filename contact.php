@@ -22,10 +22,12 @@ if ($honeypot !== '') {
     exit;
 }
 
-if ($name === '' || !filter_var($email, FILTER_VALIDATE_EMAIL) || $phone === '' || $message === '') {
+$phoneDigits = preg_replace('/\D+/', '', $phone);
+if ($name === '' || !filter_var($email, FILTER_VALIDATE_EMAIL) || !preg_match('/^01[3-9]\d{8}$/', $phoneDigits) || $message === '') {
     header('Location: ' . $redirect . '?sent=0&error=validation');
     exit;
 }
+$phone = $phoneDigits;
 
 // Save inquiry to MySQL database
 $dbSaved = false;

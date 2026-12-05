@@ -252,12 +252,29 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
                 $cbDb->prepare('UPDATE customer_leads SET status = ? WHERE id = ?')->execute([trim((string) ($_POST['status'] ?? 'New')), (int) ($_POST['id'] ?? 0)]);
                 $message = 'Chatbot lead status updated.';
                 $messageType = 'success';
+            } elseif ($action === 'chatbot_delete_lead') {
+                require_once __DIR__ . '/chatbot-system/config/db.php';
+                $cbDb = chatbot_db();
+                $cbDb->prepare('DELETE FROM customer_leads WHERE id = ?')->execute([(int) ($_POST['id'] ?? 0)]);
+                $message = 'Chatbot lead deleted.';
+                $messageType = 'success';
+            } elseif ($action === 'chatbot_delete_conversation') {
+                require_once __DIR__ . '/chatbot-system/config/db.php';
+                $cbDb = chatbot_db();
+                $delSid = trim((string) ($_POST['session_id'] ?? ''));
+                if ($delSid !== '') {
+                    $cbDb->prepare('DELETE FROM chat_messages WHERE session_id = ?')->execute([$delSid]);
+                    $cbDb->prepare('DELETE FROM chat_sessions WHERE id = ?')->execute([$delSid]);
+                }
+                $message = 'Conversation deleted.';
+                $messageType = 'success';
             } elseif ($action === 'chatbot_save_settings') {
                 require_once __DIR__ . '/chatbot-system/config/db.php';
                 $cbDb = chatbot_db();
                 $stmt = $cbDb->prepare('REPLACE INTO chatbot_settings (setting_key, setting_value) VALUES (?, ?)');
                 $stmt->execute(['gemini_model', trim((string) ($_POST['gemini_model'] ?? 'gemini-2.5-flash'))]);
                 $stmt->execute(['chatbot_enabled', isset($_POST['chatbot_enabled']) ? '1' : '0']);
+                $stmt->execute(['ai_provider', trim((string) ($_POST['ai_provider'] ?? 'gemini')) ?: 'gemini']);
                 $stmt->execute(['temperature', trim((string) ($_POST['temperature'] ?? '0.4'))]);
                 $stmt->execute(['max_output_tokens', trim((string) ($_POST['max_output_tokens'] ?? '600'))]);
                 $stmt->execute(['request_timeout', trim((string) ($_POST['request_timeout'] ?? '20'))]);
@@ -498,7 +515,10 @@ if ($loggedIn && $db !== null) {
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Admin Panel — TechAid Technology</title>
-  <link rel="icon" type="image/png" href="image/techaid-logo-dark.png">
+  <link rel="icon" type="image/x-icon" href="favicon.ico?v=2">
+  <link rel="icon" type="image/png" sizes="32x32" href="image/favicon.png?v=2">
+  <link rel="icon" type="image/png" sizes="16x16" href="image/favicon-16x16.png?v=2">
+  <link rel="apple-touch-icon" sizes="180x180" href="image/apple-touch-icon.png?v=2">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
@@ -1370,6 +1390,12 @@ if ($loggedIn && $db !== null) {
                         </select>
                         <button class="text-xs bg-sky-600 text-white px-2.5 py-1 rounded-lg font-semibold">Save</button>
                       </form>
+                      <form method="post" onsubmit="return confirm('Delete this lead?');" class="inline-block mt-1">
+                        <input type="hidden" name="csrf" value="<?= admin_escape($_SESSION['csrf']) ?>">
+                        <input type="hidden" name="action" value="chatbot_delete_lead">
+                        <input type="hidden" name="id" value="<?= (int) $l['id'] ?>">
+                        <button class="text-xs bg-red-50 text-red-600 hover:bg-red-100 px-2.5 py-1 rounded-lg font-semibold cursor-pointer">Delete</button>
+                      </form>
                     </td>
                     <td class="p-4 text-xs text-slate-500"><?= admin_escape((string) $l['created_at']) ?></td>
                   </tr>
@@ -1450,7 +1476,17 @@ if ($loggedIn && $db !== null) {
                     <td class="p-4 text-xs text-slate-700 max-w-md truncate"><?= admin_escape(mb_substr((string) $s['last_msg'], 0, 90)) ?></td>
                     <td class="p-4 text-xs font-semibold text-slate-600"><?= (int) $s['msg_count'] ?></td>
                     <td class="p-4 text-xs text-slate-500"><?= admin_escape((string) $s['last_at']) ?></td>
-                    <td class="p-4 text-xs"><a href="?section=chatbot&cbtab=conversations&view_session=<?= urlencode((string) $s['session_id']) ?>" class="px-3 py-1.5 rounded-lg bg-sky-50 text-sky-700 font-semibold hover:bg-sky-100">View Chat</a></td>
+                    <td class="p-4 text-xs">
+                      <div class="flex items-center gap-2">
+                        <a href="?section=chatbot&cbtab=conversations&view_session=<?= urlencode((string) $s['session_id']) ?>" class="px-3 py-1.5 rounded-lg bg-sky-50 text-sky-700 font-semibold hover:bg-sky-100">View Chat</a>
+                        <form method="post" onsubmit="return confirm('Delete this conversation?');" class="inline">
+                          <input type="hidden" name="csrf" value="<?= admin_escape($_SESSION['csrf']) ?>">
+                          <input type="hidden" name="action" value="chatbot_delete_conversation">
+                          <input type="hidden" name="session_id" value="<?= admin_escape((string) $s['session_id']) ?>">
+                          <button class="px-3 py-1.5 rounded-lg bg-red-50 text-red-600 font-semibold hover:bg-red-100 cursor-pointer">Delete</button>
+                        </form>
+                      </div>
+                    </td>
                   </tr>
                 <?php endforeach; endif; ?>
               </tbody>
@@ -1698,9 +1734,27 @@ if ($loggedIn && $db !== null) {
                 <label class="block text-xs font-semibold text-slate-700 mb-1">Custom Training / System Instructions</label>
                 <textarea name="system_instructions" rows="3" placeholder="Optional extra instructions for tone, greeting, or rules..." class="w-full border border-slate-300 rounded-xl px-3.5 py-2 text-sm"><?= admin_escape($cbSet['system_instructions'] ?? '') ?></textarea>
               </div>
-              <label class="flex items-center gap-2 text-sm text-slate-700">
-                <input type="checkbox" name="chatbot_enabled" <?= $cbEnabled?'checked':'' ?>> Enable AI Chatbot Widget
-              </label>
+              <div class="flex items-center justify-between p-4 rounded-xl border border-slate-200 bg-slate-50">
+                <div>
+                  <div class="text-sm font-semibold text-slate-900 flex items-center gap-2">
+                    Enable Chatbot on Website
+                    <span class="px-2 py-0.5 rounded-full text-[11px] font-bold <?= $cbEnabled ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-200 text-slate-600' ?>"><?= $cbEnabled ? 'ON' : 'OFF' ?></span>
+                  </div>
+                  <p class="text-xs text-slate-500 mt-0.5"><?= $cbEnabled ? 'ON: Chatbot is visible to website visitors.' : 'OFF: Chatbot is hidden from the public website.' ?></p>
+                </div>
+                <label class="relative inline-flex items-center cursor-pointer">
+                  <input type="checkbox" name="chatbot_enabled" class="sr-only peer" <?= $cbEnabled ? 'checked' : '' ?>>
+                  <div class="w-11 h-6 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-sky-600"></div>
+                </label>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">AI Provider</label>
+                <select name="ai_provider" class="w-full border border-slate-300 rounded-xl px-3.5 py-2 text-sm">
+                  <?php $curProv = $cbSet['ai_provider'] ?? 'gemini'; ?>
+                  <option value="gemini" <?= $curProv === 'gemini' ? 'selected' : '' ?>>Google Gemini</option>
+                  <option value="openai" <?= $curProv === 'openai' ? 'selected' : '' ?>>OpenAI (Future Migration)</option>
+                </select>
+              </div>
               <button class="bg-sky-600 hover:bg-sky-700 text-white px-5 py-2.5 rounded-xl text-sm font-semibold cursor-pointer">Save API &amp; Settings</button>
             </form>
 

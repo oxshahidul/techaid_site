@@ -30,6 +30,10 @@ if ($message === '' || mb_strlen($message) > 2000) {
 
 try {
     $pdo = chatbot_db();
+    $cbSettings = chatbot_get_settings($pdo);
+    if (($cbSettings['chatbot_enabled'] ?? '1') === '0') {
+        api_json(['ok' => false, 'error' => 'Chatbot is currently disabled.'], 403);
+    }
     $pdo->prepare('INSERT IGNORE INTO chat_sessions (id, visitor_ip) VALUES (?, ?)')->execute([$sessionId, $_SERVER['REMOTE_ADDR'] ?? null]);
 
     $histStmt = $pdo->prepare('SELECT sender, message FROM chat_messages WHERE session_id = ? ORDER BY id DESC LIMIT 10');
@@ -91,7 +95,7 @@ try {
         api_json(['ok' => true, 'session_id' => $sessionId, 'reply' => $localReply, 'detected_language' => $targetLang, 'source' => 'local_faq']);
     }
 
-    $ai = call_gemini_ai($pdo, $sessionId, $message, $history, [
+    $ai = chatbot_generate_ai_reply($pdo, $sessionId, $message, $history, [
         'language' => $targetLang,
         'service_context' => $serviceContext,
     ]);

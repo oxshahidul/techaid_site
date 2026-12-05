@@ -2,3 +2,4 @@
 .env.*
 uploads/resumes/*
 !uploads/resumes/.gitkeep
+chatbot-system/logs/
