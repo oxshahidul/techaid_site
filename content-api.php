@@ -14,20 +14,6 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'GET') {
     exit;
 }
 
-if ((getenv('CMS_DB_DRIVER') ?: 'mysql') !== 'sqlite') {
-    $databaseConfigured = true;
-    foreach (['CMS_DB_HOST', 'CMS_DB_NAME', 'CMS_DB_USER'] as $environmentKey) {
-        if (getenv($environmentKey) === false || getenv($environmentKey) === '') {
-            $databaseConfigured = false;
-            break;
-        }
-    }
-    if (!$databaseConfigured) {
-        echo '{}';
-        exit;
-    }
-}
-
 try {
     $db = cms_database();
     $type = $_GET['type'] ?? 'cms';

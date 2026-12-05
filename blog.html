@@ -78,6 +78,7 @@
       <span class="badge-pill">Technology Insights</span>
       <h2 class="section-title">Ideas for a Smarter Business</h2>
       <p class="section-subtitle mx-auto">Practical guidance on IT support, security, networks, and digital growth.</p>
+      <div id="blog-category-filters" class="flex flex-wrap items-center justify-center gap-2.5 mt-7"></div>
     </div>
 
     <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-7">
@@ -166,10 +167,51 @@
   <div class="footer-bottom py-5"><div class="max-w-7xl mx-auto px-5 lg:px-8 text-center text-sm text-white/70"><p>© 2026 TechAid Technology. All rights reserved.</p></div></div>
 </footer>
 
-<a href="https://wa.me/8801620903488" target="_blank" rel="noopener" id="whatsapp-btn" class="floating-btn" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+
 <button id="back-to-top" class="floating-btn" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
 <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
 <script src="js/main.js"></script>
-<script src="/js/cms.js"></script></body>
+<script src="js/cms.js?v=2"></script><script src="chatbot-system/widget/chatbot.js" defer></script>
+<script>
+(function () {
+  const container = document.getElementById('blog-category-filters');
+  const articles = Array.from(document.querySelectorAll('section article'));
+  if (!container || !articles.length) return;
+
+  function getCategory(article) {
+    const badge = article.querySelector('.text-xs.text-primary span:first-child');
+    return badge ? badge.textContent.trim() : '';
+  }
+
+  const categories = ['All'];
+  articles.forEach(function (article) {
+    const cat = getCategory(article);
+    if (cat && categories.indexOf(cat) === -1) categories.push(cat);
+  });
+
+  function renderButtons(active) {
+    container.innerHTML = '';
+    categories.forEach(function (cat) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.textContent = cat;
+      const isActive = cat === active;
+      btn.className = isActive
+        ? 'px-4 py-2 rounded-full text-xs font-semibold bg-primary text-white shadow-sm transition cursor-pointer'
+        : 'px-4 py-2 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer';
+      btn.addEventListener('click', function () {
+        articles.forEach(function (article) {
+          article.style.display = (cat === 'All' || getCategory(article) === cat) ? '' : 'none';
+        });
+        renderButtons(cat);
+      });
+      container.appendChild(btn);
+    });
+  }
+
+  renderButtons('All');
+})();
+</script>
+</body>
 </html>
 

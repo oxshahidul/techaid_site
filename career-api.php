@@ -92,6 +92,31 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     try {
         $stmt = $pdo->prepare('INSERT INTO job_applications (job_id, position, name, email, phone, resume_path, cover_letter) VALUES (?, ?, ?, ?, ?, ?, ?)');
         $stmt->execute([$jobId, $position, $name, $email, $phone, $resumePath, $coverLetter]);
+        $appId = (int) $pdo->lastInsertId();
+
+        // Send admin notification (non-blocking if SMTP not configured)
+        if (is_file(__DIR__ . '/includes/mailer.php')) {
+            require_once __DIR__ . '/includes/mailer.php';
+            $smtpCfg = techaid_get_smtp_config($pdo);
+            if ($smtpCfg['admin_email'] !== '') {
+                $safeName = htmlspecialchars($name, ENT_QUOTES, 'UTF-8');
+                $safePos = htmlspecialchars($position, ENT_QUOTES, 'UTF-8');
+                $safeEmail = htmlspecialchars($email, ENT_QUOTES, 'UTF-8');
+                $safePhone = htmlspecialchars($phone, ENT_QUOTES, 'UTF-8');
+                techaid_send_mail($pdo, [
+                    'to' => $smtpCfg['admin_email'],
+                    'reply_to' => $email,
+                    'reply_to_name' => $name,
+                    'subject' => "New Job Application: {$position} ({$name})",
+                    'html' => "<h3 style=\"margin-top:0;\">New Job Application</h3><p><strong>Position:</strong> {$safePos}</p><p><strong>Name:</strong> {$safeName}</p><p><strong>Email:</strong> {$safeEmail}</p><p><strong>Phone:</strong> {$safePhone}</p>",
+                    'text' => "New Job Application\nPosition: $position\nName: $name\nEmail: $email\nPhone: $phone",
+                    'type' => 'job_application_admin',
+                    'related_type' => 'job_application',
+                    'related_id' => $appId,
+                ]);
+            }
+        }
+
         echo json_encode(['ok' => true, 'message' => 'Application submitted successfully!']);
     } catch (Throwable $e) {
         http_response_code(500);

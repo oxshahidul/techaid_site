@@ -246,6 +246,89 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
                 $db->prepare('DELETE FROM jobs WHERE id = ?')->execute([(int) ($_POST['id'] ?? 0)]);
                 $message = 'Job deleted.';
                 $messageType = 'success';
+            } elseif ($action === 'chatbot_update_lead') {
+                require_once __DIR__ . '/chatbot-system/config/db.php';
+                $cbDb = chatbot_db();
+                $cbDb->prepare('UPDATE customer_leads SET status = ? WHERE id = ?')->execute([trim((string) ($_POST['status'] ?? 'New')), (int) ($_POST['id'] ?? 0)]);
+                $message = 'Chatbot lead status updated.';
+                $messageType = 'success';
+            } elseif ($action === 'chatbot_save_settings') {
+                require_once __DIR__ . '/chatbot-system/config/db.php';
+                $cbDb = chatbot_db();
+                $stmt = $cbDb->prepare('REPLACE INTO chatbot_settings (setting_key, setting_value) VALUES (?, ?)');
+                $stmt->execute(['gemini_model', trim((string) ($_POST['gemini_model'] ?? 'gemini-2.5-flash'))]);
+                $stmt->execute(['chatbot_enabled', isset($_POST['chatbot_enabled']) ? '1' : '0']);
+                $stmt->execute(['temperature', trim((string) ($_POST['temperature'] ?? '0.4'))]);
+                $stmt->execute(['max_output_tokens', trim((string) ($_POST['max_output_tokens'] ?? '600'))]);
+                $stmt->execute(['request_timeout', trim((string) ($_POST['request_timeout'] ?? '20'))]);
+                $stmt->execute(['system_instructions', trim((string) ($_POST['system_instructions'] ?? ''))]);
+                $newApiKey = trim((string) ($_POST['gemini_api_key'] ?? ''));
+                if ($newApiKey !== '') {
+                    $stmt->execute(['gemini_api_key', $newApiKey]);
+                }
+                $message = 'Chatbot API & settings saved.';
+                $messageType = 'success';
+            } elseif ($action === 'chatbot_test_api') {
+                require_once __DIR__ . '/chatbot-system/includes/gemini.php';
+                $cbDb = chatbot_db();
+                $res = call_gemini_ai($cbDb, 'admin_test_' . time(), 'Reply with OK in one word.', []);
+                if ($res['ok']) {
+                    $lat = $res['telemetry']['latency_ms'] ?? 0;
+                    $mod = $res['telemetry']['model'] ?? '';
+                    $message = "Gemini API connected successfully ({$mod}, {$lat} ms).";
+                    $messageType = 'success';
+                } else {
+                    $detail = $res['api_error_detail'] ?? ($res['error'] ?? 'Unknown error');
+                    $message = 'Gemini API test failed: ' . $detail;
+                    $messageType = 'error';
+                }
+            } elseif ($action === 'chatbot_add_kb') {
+                require_once __DIR__ . '/chatbot-system/config/db.php';
+                $cbDb = chatbot_db();
+                $title = trim((string) ($_POST['title'] ?? ''));
+                $content = trim((string) ($_POST['content'] ?? ''));
+                $category = trim((string) ($_POST['category'] ?? 'General'));
+                if ($title !== '' && $content !== '') {
+                    $cbDb->prepare('INSERT INTO knowledge_base (title, category, content, is_published) VALUES (?, ?, ?, 1)')->execute([$title, $category, $content]);
+                    $message = 'Knowledge article added.';
+                    $messageType = 'success';
+                }
+            } elseif ($action === 'chatbot_delete_kb') {
+                require_once __DIR__ . '/chatbot-system/config/db.php';
+                chatbot_db()->prepare('DELETE FROM knowledge_base WHERE id = ?')->execute([(int) ($_POST['id'] ?? 0)]);
+                $message = 'Knowledge article deleted.';
+                $messageType = 'success';
+            } elseif ($action === 'chatbot_add_faq') {
+                require_once __DIR__ . '/chatbot-system/config/db.php';
+                $cbDb = chatbot_db();
+                $q = trim((string) ($_POST['question'] ?? ''));
+                $a = trim((string) ($_POST['answer'] ?? ''));
+                if ($q !== '' && $a !== '') {
+                    $cbDb->prepare('INSERT INTO service_faqs (question, answer, is_published) VALUES (?, ?, 1)')->execute([$q, $a]);
+                    $message = 'FAQ added.';
+                    $messageType = 'success';
+                }
+            } elseif ($action === 'chatbot_delete_faq') {
+                require_once __DIR__ . '/chatbot-system/config/db.php';
+                chatbot_db()->prepare('DELETE FROM service_faqs WHERE id = ?')->execute([(int) ($_POST['id'] ?? 0)]);
+                $message = 'FAQ deleted.';
+                $messageType = 'success';
+            } elseif ($action === 'chatbot_simulate') {
+                header('Content-Type: application/json; charset=utf-8');
+                require_once __DIR__ . '/chatbot-system/includes/gemini.php';
+                $cbDb = chatbot_db();
+                $msg = trim((string) ($_POST['message'] ?? ''));
+                $hist = json_decode((string) ($_POST['history'] ?? '[]'), true);
+                if (!is_array($hist)) {
+                    $hist = [];
+                }
+                if ($msg === '') {
+                    echo json_encode(['ok' => false, 'error' => 'Message is required.']);
+                    exit;
+                }
+                $res = call_gemini_ai($cbDb, 'admin_sim_' . session_id(), $msg, $hist);
+                echo json_encode($res);
+                exit;
             } elseif ($action === 'mark_inquiry_read') {
                 $db->prepare("UPDATE inquiries SET status = 'read' WHERE id = ?")->execute([(int) ($_POST['id'] ?? 0)]);
                 $message = 'Inquiry marked as read.';
@@ -262,6 +345,42 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
                 ]);
                 $message = 'Setting saved.';
                 $messageType = 'success';
+            } elseif ($action === 'save_settings_group') {
+                $allowedKeys = [
+                    'company_name', 'company_tagline', 'company_description',
+                    'contact_phone', 'contact_email', 'office_address', 'business_hours', 'map_url',
+                    'social_facebook', 'social_linkedin', 'social_youtube', 'social_instagram',
+                    'site_title', 'meta_description', 'site_url', 'maintenance_mode',
+                    'smtp_host', 'smtp_port', 'smtp_encryption', 'smtp_username', 'smtp_password',
+                    'smtp_from_email', 'smtp_from_name', 'smtp_reply_to', 'admin_notification_email', 'smtp_timeout',
+                    'contact_autoreply_subject', 'contact_autoreply_body',
+                ];
+                $stmt = $db->prepare('INSERT INTO site_settings (setting_key, setting_value) VALUES (?, ?) ON DUPLICATE KEY UPDATE setting_value = VALUES(setting_value)');
+                foreach ($allowedKeys as $k) {
+                    if (!array_key_exists($k, $_POST)) {
+                        continue;
+                    }
+                    $val = trim((string) $_POST[$k]);
+                    // Never overwrite saved SMTP password with empty string
+                    if ($k === 'smtp_password' && $val === '') {
+                        continue;
+                    }
+                    if (in_array($k, ['social_facebook', 'social_linkedin', 'social_youtube', 'social_instagram'], true) && $val !== '') {
+                        $scheme = strtolower((string) parse_url($val, PHP_URL_SCHEME));
+                        if (!filter_var($val, FILTER_VALIDATE_URL) || !in_array($scheme, ['http', 'https'], true)) {
+                            throw new RuntimeException('Invalid URL for ' . str_replace('social_', '', $k) . '. Please enter a valid http:// or https:// URL.');
+                        }
+                    }
+                    $stmt->execute([$k, $val]);
+                }
+                $message = 'Settings saved successfully.';
+                $messageType = 'success';
+            } elseif ($action === 'test_smtp') {
+                require_once __DIR__ . '/includes/mailer.php';
+                $testTo = trim((string) ($_POST['test_recipient'] ?? ''));
+                $res = techaid_test_smtp($db, $testTo);
+                $message = $res['ok'] ? ($res['message'] ?? 'SMTP test succeeded.') : ($res['error'] ?? 'SMTP test failed.');
+                $messageType = $res['ok'] ? 'success' : 'error';
             } elseif ($action === 'add_admin') {
                 $newPass = (string) ($_POST['password'] ?? '');
                 if (strlen($newPass) < 8) {
@@ -328,6 +447,7 @@ $sections = [
     'inquiries' => ['label' => 'Inquiries', 'icon' => 'fa-solid fa-envelope'],
     'jobs' => ['label' => 'Jobs & Careers', 'icon' => 'fa-solid fa-briefcase'],
     'site_settings' => ['label' => 'Site Settings', 'icon' => 'fa-solid fa-sliders'],
+    'chatbot' => ['label' => 'AI Chatbot', 'icon' => 'fa-solid fa-robot'],
     'change_password' => ['label' => 'Change Password', 'icon' => 'fa-solid fa-shield-halved'],
 ];
 
@@ -808,13 +928,14 @@ if ($loggedIn && $db !== null) {
         <div class="bg-white rounded-2xl border border-slate-200 overflow-x-auto shadow-sm">
           <table class="w-full text-sm text-left">
             <thead class="bg-slate-50 border-b border-slate-200 text-xs uppercase text-slate-500">
-              <tr><th class="p-4">Name</th><th class="p-4">Contact</th><th class="p-4">Message</th><th class="p-4">Status</th><th class="p-4 text-right">Action</th></tr>
+              <tr><th class="p-4">Name</th><th class="p-4">Contact</th><th class="p-4">Service</th><th class="p-4">Message</th><th class="p-4">Status</th><th class="p-4 text-right">Action</th></tr>
             </thead>
             <tbody class="divide-y divide-slate-100">
               <?php foreach ($rows as $r): ?>
                 <tr>
                   <td class="p-4 font-semibold"><?= admin_escape((string) $r['name']) ?></td>
                   <td class="p-4 text-slate-600"><?= admin_escape((string) $r['email']) ?><br><?= admin_escape((string) $r['phone']) ?></td>
+                  <td class="p-4"><span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700"><?= admin_escape((string) ($r['service'] ?? 'General')) ?></span></td>
                   <td class="p-4 text-slate-600"><?= admin_escape((string) $r['message']) ?></td>
                   <td class="p-4"><span class="px-2.5 py-0.5 rounded-full text-xs font-semibold <?= $r['status'] === 'new' ? 'bg-sky-100 text-sky-700' : 'bg-slate-100 text-slate-600' ?>"><?= admin_escape((string) $r['status']) ?></span></td>
                   <td class="p-4 text-right space-x-2">
@@ -829,72 +950,288 @@ if ($loggedIn && $db !== null) {
           </table>
         </div>
 
-        <?php
-        $applications = [];
-        try {
-            $applications = $db->query('SELECT * FROM job_applications ORDER BY id DESC LIMIT 100')->fetchAll();
-        } catch (Throwable $e) {
-            $applications = [];
-        }
-        ?>
-        <div class="mt-8 bg-white rounded-2xl border border-slate-200 overflow-x-auto shadow-sm">
-          <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between">
-            <h3 class="font-semibold text-slate-900 text-sm">Job Applications (<?= count($applications) ?>)</h3>
-          </div>
-          <table class="w-full text-sm text-left">
-            <thead class="bg-slate-50 border-b border-slate-200 text-xs uppercase text-slate-500">
-              <tr><th class="p-4">Applicant</th><th class="p-4">Position</th><th class="p-4">Contact</th><th class="p-4">Resume</th><th class="p-4">Date</th></tr>
-            </thead>
-            <tbody class="divide-y divide-slate-100">
-              <?php if (empty($applications)): ?>
-                <tr><td colspan="5" class="p-6 text-center text-slate-400 text-xs">No applications submitted yet.</td></tr>
-              <?php else: ?>
-                <?php foreach ($applications as $app): ?>
-                  <tr class="hover:bg-slate-50/60">
-                    <td class="p-4 font-semibold text-slate-900"><?= admin_escape((string) $app['name']) ?></td>
-                    <td class="p-4 text-slate-700"><?= admin_escape((string) $app['position']) ?></td>
-                    <td class="p-4 text-slate-600 text-xs"><?= admin_escape((string) $app['email']) ?><br><?= admin_escape((string) $app['phone']) ?></td>
-                    <td class="p-4 text-xs">
-                      <?php if (!empty($app['resume_path'])): ?>
-                        <a href="<?= admin_escape((string) $app['resume_path']) ?>" target="_blank" class="text-sky-600 hover:underline font-semibold">Download CV</a>
-                      <?php else: ?>
-                        <span class="text-slate-400">—</span>
-                      <?php endif; ?>
-                    </td>
-                    <td class="p-4 text-slate-500 text-xs"><?= admin_escape((string) $app['created_at']) ?></td>
-                  </tr>
-                <?php endforeach; ?>
-              <?php endif; ?>
-            </tbody>
-          </table>
-        </div>
-
       <?php elseif ($section === 'site_settings'): ?>
-        <form method="post" class="bg-white rounded-2xl border border-slate-200 p-5 mb-6 grid sm:grid-cols-3 gap-4 shadow-sm">
-          <input type="hidden" name="csrf" value="<?= admin_escape($_SESSION['csrf']) ?>">
-          <input type="hidden" name="action" value="save_setting">
-          <input id="setting_key_input" name="setting_key" required placeholder="Setting Key" class="rounded-xl border border-slate-300 px-3.5 py-2 text-sm">
-          <input id="setting_value_input" name="setting_value" required placeholder="Setting Value" class="rounded-xl border border-slate-300 px-3.5 py-2 text-sm">
-          <button type="submit" class="rounded-xl bg-sky-600 text-white font-semibold text-sm px-4 py-2 hover:bg-sky-700 cursor-pointer">Save Setting</button>
-        </form>
-        <div class="bg-white rounded-2xl border border-slate-200 overflow-x-auto shadow-sm">
-          <table class="w-full text-sm text-left">
-            <thead class="bg-slate-50 border-b border-slate-200 text-xs uppercase text-slate-500">
-              <tr><th class="p-4">Key</th><th class="p-4">Value</th><th class="p-4 text-right">Action</th></tr>
-            </thead>
-            <tbody class="divide-y divide-slate-100">
-              <?php foreach ($rows as $r): ?>
-                <tr>
-                  <td class="p-4 font-mono text-xs"><?= admin_escape((string) $r['setting_key']) ?></td>
-                  <td class="p-4 text-slate-600"><?= admin_escape((string) $r['setting_value']) ?></td>
-                  <td class="p-4 text-right">
-                    <button type="button" onclick='editSetting(<?= json_encode($r["setting_key"]) ?>, <?= json_encode($r["setting_value"]) ?>)' class="text-sky-600 hover:underline text-xs font-semibold cursor-pointer">Edit</button>
-                  </td>
-                </tr>
-              <?php endforeach; ?>
-            </tbody>
-          </table>
+        <?php
+        $sMap = [];
+        foreach ($rows as $r) {
+            $sMap[(string) $r['setting_key']] = (string) $r['setting_value'];
+        }
+        $sTab = is_string($_GET['stab'] ?? null) ? $_GET['stab'] : 'company';
+        $sTabs = [
+            'company' => 'Company Profile',
+            'contact' => 'Contact Info',
+            'social' => 'Social Media',
+            'website' => 'Website & SEO',
+            'smtp' => 'SMTP & Email',
+            'advanced' => 'All Keys',
+        ];
+        if (!isset($sTabs[$sTab])) {
+            $sTab = 'company';
+        }
+        ?>
+        <div class="flex flex-wrap gap-2 mb-6 border-b border-slate-200 pb-3">
+          <?php foreach ($sTabs as $tKey => $tLabel): ?>
+            <a href="?section=site_settings&stab=<?= admin_escape($tKey) ?>"
+               class="px-4 py-2 rounded-xl text-xs font-semibold transition <?= $sTab === $tKey ? 'bg-sky-600 text-white shadow-sm' : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-50' ?>">
+              <?= admin_escape($tLabel) ?>
+            </a>
+          <?php endforeach; ?>
         </div>
+
+        <?php if ($sTab === 'company'): ?>
+          <form method="post" class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4 max-w-3xl">
+            <input type="hidden" name="csrf" value="<?= admin_escape($_SESSION['csrf']) ?>">
+            <input type="hidden" name="action" value="save_settings_group">
+            <h3 class="font-semibold text-slate-900 text-base">Company Profile</h3>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Company Name</label>
+              <input name="company_name" value="<?= admin_escape($sMap['company_name'] ?? 'TechAid Technology') ?>" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Tagline</label>
+              <input name="company_tagline" value="<?= admin_escape($sMap['company_tagline'] ?? 'Simplifying Your Digital World.') ?>" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Company Description</label>
+              <textarea name="company_description" rows="3" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm"><?= admin_escape($sMap['company_description'] ?? '') ?></textarea>
+            </div>
+            <button type="submit" class="rounded-xl bg-sky-600 text-white font-semibold text-sm px-5 py-2.5 hover:bg-sky-700 cursor-pointer">Save Company Profile</button>
+          </form>
+
+        <?php elseif ($sTab === 'contact'): ?>
+          <form method="post" class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4 max-w-3xl">
+            <input type="hidden" name="csrf" value="<?= admin_escape($_SESSION['csrf']) ?>">
+            <input type="hidden" name="action" value="save_settings_group">
+            <h3 class="font-semibold text-slate-900 text-base">Contact Information</h3>
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Phone</label>
+                <input name="contact_phone" value="<?= admin_escape($sMap['contact_phone'] ?? '+880 1620-903488') ?>" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Email</label>
+                <input name="contact_email" type="email" value="<?= admin_escape($sMap['contact_email'] ?? 'contact24.techaid@gmail.com') ?>" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm">
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Office Address</label>
+              <input name="office_address" value="<?= admin_escape($sMap['office_address'] ?? 'House no 33, Road no 5, Nikunja 2, Khilkhet 1229, Dhaka, Bangladesh') ?>" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm">
+            </div>
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Business Hours</label>
+                <input name="business_hours" value="<?= admin_escape($sMap['business_hours'] ?? 'Sat - Thu: 9:00 AM - 6:00 PM') ?>" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Google Maps URL</label>
+                <input name="map_url" value="<?= admin_escape($sMap['map_url'] ?? '') ?>" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm">
+              </div>
+            </div>
+            <button type="submit" class="rounded-xl bg-sky-600 text-white font-semibold text-sm px-5 py-2.5 hover:bg-sky-700 cursor-pointer">Save Contact Info</button>
+          </form>
+
+        <?php elseif ($sTab === 'social'): ?>
+          <form method="post" class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4 max-w-3xl">
+            <input type="hidden" name="csrf" value="<?= admin_escape($_SESSION['csrf']) ?>">
+            <input type="hidden" name="action" value="save_settings_group">
+            <h3 class="font-semibold text-slate-900 text-base">Social Media Links</h3>
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Facebook URL</label>
+                <input name="social_facebook" value="<?= admin_escape($sMap['social_facebook'] ?? '') ?>" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">LinkedIn URL</label>
+                <input name="social_linkedin" value="<?= admin_escape($sMap['social_linkedin'] ?? '') ?>" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">YouTube URL</label>
+                <input name="social_youtube" value="<?= admin_escape($sMap['social_youtube'] ?? '') ?>" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Instagram URL</label>
+                <input name="social_instagram" value="<?= admin_escape($sMap['social_instagram'] ?? '') ?>" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm">
+              </div>
+            </div>
+            <button type="submit" class="rounded-xl bg-sky-600 text-white font-semibold text-sm px-5 py-2.5 hover:bg-sky-700 cursor-pointer">Save Social Links</button>
+          </form>
+
+        <?php elseif ($sTab === 'website'): ?>
+          <form method="post" class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4 max-w-3xl">
+            <input type="hidden" name="csrf" value="<?= admin_escape($_SESSION['csrf']) ?>">
+            <input type="hidden" name="action" value="save_settings_group">
+            <h3 class="font-semibold text-slate-900 text-base">Website & SEO Settings</h3>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Website Title</label>
+              <input name="site_title" value="<?= admin_escape($sMap['site_title'] ?? 'TechAid Technology — IT Support & Solutions') ?>" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Meta Description</label>
+              <textarea name="meta_description" rows="2" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm"><?= admin_escape($sMap['meta_description'] ?? '') ?></textarea>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Website URL</label>
+                <input name="site_url" value="<?= admin_escape($sMap['site_url'] ?? 'http://localhost/Tech%20Sheba') ?>" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Maintenance Mode</label>
+                <select name="maintenance_mode" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm">
+                  <option value="0" <?= ($sMap['maintenance_mode'] ?? '0') === '0' ? 'selected' : '' ?>>Disabled (Live)</option>
+                  <option value="1" <?= ($sMap['maintenance_mode'] ?? '0') === '1' ? 'selected' : '' ?>>Enabled</option>
+                </select>
+              </div>
+            </div>
+            <button type="submit" class="rounded-xl bg-sky-600 text-white font-semibold text-sm px-5 py-2.5 hover:bg-sky-700 cursor-pointer">Save Website Settings</button>
+          </form>
+
+        <?php elseif ($sTab === 'smtp'): ?>
+          <div class="grid lg:grid-cols-2 gap-6">
+            <form method="post" class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+              <input type="hidden" name="csrf" value="<?= admin_escape($_SESSION['csrf']) ?>">
+              <input type="hidden" name="action" value="save_settings_group">
+              <h3 class="font-semibold text-slate-900 text-base">SMTP Configuration</h3>
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-600 mb-1">SMTP Host</label>
+                  <input name="smtp_host" value="<?= admin_escape($sMap['smtp_host'] ?? 'smtp.gmail.com') ?>" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm">
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-600 mb-1">SMTP Port</label>
+                  <input name="smtp_port" type="number" value="<?= admin_escape($sMap['smtp_port'] ?? '587') ?>" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm">
+                </div>
+              </div>
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-600 mb-1">Encryption</label>
+                  <select name="smtp_encryption" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm">
+                    <option value="tls" <?= ($sMap['smtp_encryption'] ?? 'tls') === 'tls' ? 'selected' : '' ?>>TLS (STARTTLS)</option>
+                    <option value="ssl" <?= ($sMap['smtp_encryption'] ?? 'tls') === 'ssl' ? 'selected' : '' ?>>SSL (SMTPS)</option>
+                    <option value="none" <?= ($sMap['smtp_encryption'] ?? 'tls') === 'none' ? 'selected' : '' ?>>None</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-600 mb-1">Timeout (seconds)</label>
+                  <input name="smtp_timeout" type="number" min="5" max="60" value="<?= admin_escape($sMap['smtp_timeout'] ?? '15') ?>" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm">
+                </div>
+              </div>
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-600 mb-1">SMTP Username</label>
+                  <input name="smtp_username" value="<?= admin_escape($sMap['smtp_username'] ?? '') ?>" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm">
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-600 mb-1">SMTP Password <?= !empty($sMap['smtp_password']) ? '<span class="text-emerald-600">(Saved)</span>' : '' ?></label>
+                  <input name="smtp_password" type="password" autocomplete="new-password" placeholder="<?= !empty($sMap['smtp_password']) ? '•••••••• (leave blank to keep)' : 'Enter SMTP password' ?>" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm">
+                </div>
+              </div>
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-600 mb-1">From Email</label>
+                  <input name="smtp_from_email" type="email" value="<?= admin_escape($sMap['smtp_from_email'] ?? '') ?>" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm">
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-600 mb-1">From Name</label>
+                  <input name="smtp_from_name" value="<?= admin_escape($sMap['smtp_from_name'] ?? 'TechAid Technology') ?>" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm">
+                </div>
+              </div>
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-600 mb-1">Reply-To Email</label>
+                  <input name="smtp_reply_to" type="email" value="<?= admin_escape($sMap['smtp_reply_to'] ?? '') ?>" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm">
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-600 mb-1">Admin Notification Email</label>
+                  <input name="admin_notification_email" type="email" value="<?= admin_escape($sMap['admin_notification_email'] ?? 'contact24.techaid@gmail.com') ?>" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm">
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Client Auto-Reply Subject</label>
+                <input name="contact_autoreply_subject" value="<?= admin_escape($sMap['contact_autoreply_subject'] ?? 'Thank you for contacting TechAid Technology') ?>" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Client Auto-Reply Message <span class="font-normal text-slate-400">(Use {name} and {service} placeholders)</span></label>
+                <textarea name="contact_autoreply_body" rows="4" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm"><?= admin_escape($sMap['contact_autoreply_body'] ?? "Dear {name},\n\nThank you for reaching out to TechAid Technology regarding {service}. We have received your message and our team will contact you shortly.\n\nBest regards,\nTechAid Technology") ?></textarea>
+              </div>
+              <button type="submit" class="rounded-xl bg-sky-600 text-white font-semibold text-sm px-5 py-2.5 hover:bg-sky-700 cursor-pointer">Save SMTP Settings</button>
+            </form>
+
+            <div class="space-y-6">
+              <form method="post" class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+                <input type="hidden" name="csrf" value="<?= admin_escape($_SESSION['csrf']) ?>">
+                <input type="hidden" name="action" value="test_smtp">
+                <h3 class="font-semibold text-slate-900 text-base">Test SMTP Connection & Email</h3>
+                <p class="text-xs text-slate-500">Leave recipient blank to test connection/authentication only, or enter an email address to send a real test email.</p>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-600 mb-1">Test Recipient Email (Optional)</label>
+                  <input name="test_recipient" type="email" placeholder="recipient@example.com" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm">
+                </div>
+                <button type="submit" class="rounded-xl bg-slate-900 text-white font-semibold text-sm px-5 py-2.5 hover:bg-slate-800 cursor-pointer">Run SMTP Test</button>
+              </form>
+
+              <?php
+              $emailLogs = [];
+              try {
+                  $emailLogs = $db->query('SELECT recipient, subject, email_type, status, error_category, created_at FROM email_logs ORDER BY id DESC LIMIT 15')->fetchAll();
+              } catch (Throwable) {
+              }
+              ?>
+              <div class="bg-white rounded-2xl border border-slate-200 overflow-x-auto shadow-sm">
+                <div class="px-5 py-3.5 border-b border-slate-200">
+                  <h3 class="font-semibold text-slate-900 text-sm">Recent Email Logs</h3>
+                </div>
+                <table class="w-full text-xs text-left">
+                  <thead class="bg-slate-50 border-b border-slate-200 uppercase text-slate-500">
+                    <tr><th class="p-3">Recipient</th><th class="p-3">Type</th><th class="p-3">Status</th><th class="p-3">Date</th></tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-100">
+                    <?php if (empty($emailLogs)): ?>
+                      <tr><td colspan="4" class="p-4 text-center text-slate-400">No email logs yet.</td></tr>
+                    <?php else: ?>
+                      <?php foreach ($emailLogs as $log): ?>
+                        <tr>
+                          <td class="p-3 text-slate-700"><?= admin_escape((string) $log['recipient']) ?></td>
+                          <td class="p-3 text-slate-500"><?= admin_escape((string) $log['email_type']) ?></td>
+                          <td class="p-3"><span class="px-2 py-0.5 rounded-full font-semibold <?= $log['status'] === 'sent' ? 'bg-emerald-50 text-emerald-700' : 'bg-rose-50 text-rose-700' ?>"><?= admin_escape((string) $log['status']) ?></span></td>
+                          <td class="p-3 text-slate-400"><?= admin_escape((string) $log['created_at']) ?></td>
+                        </tr>
+                      <?php endforeach; ?>
+                    <?php endif; ?>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+        <?php else: ?>
+          <form method="post" class="bg-white rounded-2xl border border-slate-200 p-5 mb-6 grid sm:grid-cols-3 gap-4 shadow-sm">
+            <input type="hidden" name="csrf" value="<?= admin_escape($_SESSION['csrf']) ?>">
+            <input type="hidden" name="action" value="save_setting">
+            <input id="setting_key_input" name="setting_key" required placeholder="Setting Key" class="rounded-xl border border-slate-300 px-3.5 py-2 text-sm">
+            <input id="setting_value_input" name="setting_value" required placeholder="Setting Value" class="rounded-xl border border-slate-300 px-3.5 py-2 text-sm">
+            <button type="submit" class="rounded-xl bg-sky-600 text-white font-semibold text-sm px-4 py-2 hover:bg-sky-700 cursor-pointer">Save Setting</button>
+          </form>
+          <div class="bg-white rounded-2xl border border-slate-200 overflow-x-auto shadow-sm">
+            <table class="w-full text-sm text-left">
+              <thead class="bg-slate-50 border-b border-slate-200 text-xs uppercase text-slate-500">
+                <tr><th class="p-4">Key</th><th class="p-4">Value</th><th class="p-4 text-right">Action</th></tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                <?php foreach ($rows as $r): ?>
+                  <?php if ($r['setting_key'] === 'smtp_password') continue; ?>
+                  <tr>
+                    <td class="p-4 font-mono text-xs"><?= admin_escape((string) $r['setting_key']) ?></td>
+                    <td class="p-4 text-slate-600"><?= admin_escape((string) $r['setting_value']) ?></td>
+                    <td class="p-4 text-right">
+                      <button type="button" onclick='editSetting(<?= json_encode($r["setting_key"]) ?>, <?= json_encode($r["setting_value"]) ?>)' class="text-sky-600 hover:underline text-xs font-semibold cursor-pointer">Edit</button>
+                    </td>
+                  </tr>
+                <?php endforeach; ?>
+              </tbody>
+            </table>
+          </div>
+        <?php endif; ?>
+        <?php if (false): ?>
 
         <?php
         $applications = [];
@@ -935,6 +1272,7 @@ if ($loggedIn && $db !== null) {
             </tbody>
           </table>
         </div>
+        <?php endif; ?>
 
       <?php elseif ($section === 'admin_users'): ?>
         <form method="post" class="bg-white rounded-2xl border border-slate-200 p-5 mb-6 grid sm:grid-cols-4 gap-4 shadow-sm">
@@ -971,6 +1309,410 @@ if ($loggedIn && $db !== null) {
             </table>
           </div>
         </div>
+
+      <?php elseif ($section === 'chatbot'): ?>
+        <?php
+        require_once __DIR__ . '/chatbot-system/config/db.php';
+        $cbDb = chatbot_db();
+        $cbtab = $_GET['cbtab'] ?? 'overview';
+        $cbStats = ['conv' => 0, 'leads' => 0, 'new_leads' => 0, 'quotes' => 0];
+        try {
+            $cbStats['conv'] = (int) $cbDb->query('SELECT COUNT(*) FROM chat_sessions')->fetchColumn();
+            $cbStats['leads'] = (int) $cbDb->query('SELECT COUNT(*) FROM customer_leads')->fetchColumn();
+            $cbStats['new_leads'] = (int) $cbDb->query("SELECT COUNT(*) FROM customer_leads WHERE status = 'New'")->fetchColumn();
+            $cbStats['quotes'] = (int) $cbDb->query('SELECT COUNT(*) FROM quotation_requests')->fetchColumn();
+        } catch (Throwable) {
+        }
+        ?>
+        <div class="flex flex-wrap gap-2 mb-6">
+          <a href="?section=chatbot&cbtab=overview" class="px-4 py-2 rounded-xl text-xs font-semibold <?= $cbtab==='overview'?'bg-sky-600 text-white':'bg-white border border-slate-200 text-slate-700 hover:bg-slate-50' ?>">Overview</a>
+          <a href="?section=chatbot&cbtab=simulator" class="px-4 py-2 rounded-xl text-xs font-semibold <?= $cbtab==='simulator'?'bg-sky-600 text-white':'bg-white border border-slate-200 text-slate-700 hover:bg-slate-50' ?>">Training &amp; Simulator</a>
+          <a href="?section=chatbot&cbtab=knowledge" class="px-4 py-2 rounded-xl text-xs font-semibold <?= $cbtab==='knowledge'?'bg-sky-600 text-white':'bg-white border border-slate-200 text-slate-700 hover:bg-slate-50' ?>">Knowledge &amp; FAQs</a>
+          <a href="?section=chatbot&cbtab=leads" class="px-4 py-2 rounded-xl text-xs font-semibold <?= $cbtab==='leads'?'bg-sky-600 text-white':'bg-white border border-slate-200 text-slate-700 hover:bg-slate-50' ?>">Leads (<?= $cbStats['leads'] ?>)</a>
+          <a href="?section=chatbot&cbtab=conversations" class="px-4 py-2 rounded-xl text-xs font-semibold <?= $cbtab==='conversations'?'bg-sky-600 text-white':'bg-white border border-slate-200 text-slate-700 hover:bg-slate-50' ?>">Conversations</a>
+          <a href="?section=chatbot&cbtab=services" class="px-4 py-2 rounded-xl text-xs font-semibold <?= $cbtab==='services'?'bg-sky-600 text-white':'bg-white border border-slate-200 text-slate-700 hover:bg-slate-50' ?>">Services</a>
+          <a href="?section=chatbot&cbtab=settings" class="px-4 py-2 rounded-xl text-xs font-semibold <?= $cbtab==='settings'?'bg-sky-600 text-white':'bg-white border border-slate-200 text-slate-700 hover:bg-slate-50' ?>">API &amp; Settings</a>
+        </div>
+
+        <?php if ($cbtab === 'overview'): ?>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm"><div class="text-xs text-slate-500">Total Conversations</div><div class="text-2xl font-bold mt-1"><?= $cbStats['conv'] ?></div></div>
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm"><div class="text-xs text-slate-500">Total Leads</div><div class="text-2xl font-bold mt-1"><?= $cbStats['leads'] ?></div></div>
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm"><div class="text-xs text-slate-500">New Leads</div><div class="text-2xl font-bold text-sky-600 mt-1"><?= $cbStats['new_leads'] ?></div></div>
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm"><div class="text-xs text-slate-500">Quotation Requests</div><div class="text-2xl font-bold text-emerald-600 mt-1"><?= $cbStats['quotes'] ?></div></div>
+          </div>
+
+        <?php elseif ($cbtab === 'leads'):
+          $cbLeads = $cbDb->query('SELECT * FROM customer_leads ORDER BY id DESC LIMIT 100')->fetchAll();
+        ?>
+          <div class="bg-white rounded-2xl border border-slate-200 overflow-x-auto shadow-sm">
+            <table class="w-full text-sm text-left">
+              <thead class="bg-slate-50 border-b border-slate-200 text-xs uppercase text-slate-500">
+                <tr><th class="p-4">Name</th><th class="p-4">Contact</th><th class="p-4">Service</th><th class="p-4">Status</th><th class="p-4">Date</th></tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                <?php if (empty($cbLeads)): ?>
+                  <tr><td colspan="5" class="p-6 text-center text-slate-400 text-xs">No chatbot leads yet.</td></tr>
+                <?php else: foreach ($cbLeads as $l): ?>
+                  <tr class="hover:bg-slate-50/60">
+                    <td class="p-4 font-semibold text-slate-900"><?= admin_escape((string) $l['full_name']) ?></td>
+                    <td class="p-4 text-xs text-slate-600"><?= admin_escape((string) $l['phone']) ?><br><?= admin_escape((string) ($l['email'] ?? '')) ?></td>
+                    <td class="p-4 text-slate-700"><?= admin_escape((string) ($l['required_service'] ?? '')) ?></td>
+                    <td class="p-4">
+                      <form method="post" class="flex items-center gap-2">
+                        <input type="hidden" name="csrf" value="<?= admin_escape($_SESSION['csrf']) ?>">
+                        <input type="hidden" name="action" value="chatbot_update_lead">
+                        <input type="hidden" name="id" value="<?= (int) $l['id'] ?>">
+                        <select name="status" class="border border-slate-300 rounded-lg px-2 py-1 text-xs bg-white">
+                          <?php foreach (['New','Contacted','In Progress','Quotation Sent','Converted','Closed'] as $st): ?>
+                            <option value="<?= $st ?>" <?= $l['status']===$st?'selected':'' ?>><?= $st ?></option>
+                          <?php endforeach; ?>
+                        </select>
+                        <button class="text-xs bg-sky-600 text-white px-2.5 py-1 rounded-lg font-semibold">Save</button>
+                      </form>
+                    </td>
+                    <td class="p-4 text-xs text-slate-500"><?= admin_escape((string) $l['created_at']) ?></td>
+                  </tr>
+                <?php endforeach; endif; ?>
+              </tbody>
+            </table>
+          </div>
+
+        <?php elseif ($cbtab === 'conversations'):
+          $viewSid = trim((string) ($_GET['view_session'] ?? ''));
+          if ($viewSid !== ''):
+            $threadStmt = $cbDb->prepare('SELECT sender, message, created_at FROM chat_messages WHERE session_id = ? ORDER BY id ASC');
+            $threadStmt->execute([$viewSid]);
+            $thread = $threadStmt->fetchAll();
+            $leadStmt = $cbDb->prepare('SELECT full_name AS name, phone, email, required_service FROM customer_leads WHERE session_id = ? ORDER BY id DESC LIMIT 1');
+            $leadStmt->execute([$viewSid]);
+            $leadInfo = $leadStmt->fetch();
+        ?>
+          <div class="space-y-4">
+            <div class="flex items-center justify-between bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+              <div>
+                <div class="text-sm font-bold text-slate-900">
+                  <?= $leadInfo ? admin_escape((string) $leadInfo['name']) : 'Visitor #' . admin_escape(substr($viewSid, 0, 8)) ?>
+                  <?php if (!empty($leadInfo['phone'])): ?> · <span class="text-sky-700"><?= admin_escape((string) $leadInfo['phone']) ?></span><?php endif; ?>
+                  <?php if (!empty($leadInfo['email'])): ?> · <span class="text-slate-600"><?= admin_escape((string) $leadInfo['email']) ?></span><?php endif; ?>
+                </div>
+                <div class="text-xs text-slate-400 font-mono">Session: <?= admin_escape($viewSid) ?></div>
+              </div>
+              <a href="?section=chatbot&cbtab=conversations" class="px-3.5 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-semibold hover:bg-slate-200">← Back to Sessions</a>
+            </div>
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3 max-h-[540px] overflow-y-auto">
+              <?php if (empty($thread)): ?>
+                <div class="text-center text-slate-400 text-xs py-6">No messages in this session.</div>
+              <?php else: foreach ($thread as $tm): $isUser = ($tm['sender'] ?? '') === 'user'; ?>
+                <div class="flex flex-col <?= $isUser ? 'items-end' : 'items-start' ?>">
+                  <div class="max-w-xl px-4 py-2.5 rounded-2xl text-xs leading-relaxed <?= $isUser ? 'bg-sky-600 text-white' : 'bg-slate-100 text-slate-800' ?>">
+                    <?= nl2br(admin_escape((string) $tm['message'])) ?>
+                  </div>
+                  <div class="text-[10px] text-slate-400 mt-1"><?= $isUser ? 'Visitor' : 'TechAid AI' ?> · <?= admin_escape((string) $tm['created_at']) ?></div>
+                </div>
+              <?php endforeach; endif; ?>
+            </div>
+          </div>
+        <?php else:
+          $cbSessions = $cbDb->query('
+            SELECT m.session_id,
+                   COUNT(*) AS msg_count,
+                   MAX(m.created_at) AS last_at,
+                   SUBSTRING_INDEX(GROUP_CONCAT(m.message ORDER BY m.id DESC SEPARATOR "||"), "||", 1) AS last_msg,
+                   MAX(l.full_name) AS lead_name,
+                   MAX(l.phone) AS lead_phone,
+                   MAX(l.email) AS lead_email
+            FROM chat_messages m
+            LEFT JOIN customer_leads l ON l.session_id = m.session_id
+            GROUP BY m.session_id
+            ORDER BY last_at DESC
+            LIMIT 50
+          ')->fetchAll();
+        ?>
+          <div class="bg-white rounded-2xl border border-slate-200 overflow-x-auto shadow-sm">
+            <table class="w-full text-sm text-left">
+              <thead class="bg-slate-50 border-b border-slate-200 text-xs uppercase text-slate-500">
+                <tr><th class="p-4">Visitor / Contact</th><th class="p-4">Last Message</th><th class="p-4">Messages</th><th class="p-4">Last Active</th><th class="p-4">Action</th></tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                <?php if (empty($cbSessions)): ?>
+                  <tr><td colspan="5" class="p-6 text-center text-slate-400 text-xs">No conversations recorded yet.</td></tr>
+                <?php else: foreach ($cbSessions as $s): ?>
+                  <tr class="hover:bg-slate-50/60">
+                    <td class="p-4 text-xs">
+                      <div class="font-semibold text-slate-900"><?= !empty($s['lead_name']) ? admin_escape((string) $s['lead_name']) : 'Visitor #' . admin_escape(substr((string) $s['session_id'], 0, 8)) ?></div>
+                      <?php if (!empty($s['lead_phone']) || !empty($s['lead_email'])): ?>
+                        <div class="text-sky-700"><?= admin_escape(trim(($s['lead_phone'] ?? '') . ' ' . ($s['lead_email'] ?? ''))) ?></div>
+                      <?php else: ?>
+                        <div class="font-mono text-slate-400"><?= admin_escape(substr((string) $s['session_id'], 0, 12)) ?>...</div>
+                      <?php endif; ?>
+                    </td>
+                    <td class="p-4 text-xs text-slate-700 max-w-md truncate"><?= admin_escape(mb_substr((string) $s['last_msg'], 0, 90)) ?></td>
+                    <td class="p-4 text-xs font-semibold text-slate-600"><?= (int) $s['msg_count'] ?></td>
+                    <td class="p-4 text-xs text-slate-500"><?= admin_escape((string) $s['last_at']) ?></td>
+                    <td class="p-4 text-xs"><a href="?section=chatbot&cbtab=conversations&view_session=<?= urlencode((string) $s['session_id']) ?>" class="px-3 py-1.5 rounded-lg bg-sky-50 text-sky-700 font-semibold hover:bg-sky-100">View Chat</a></td>
+                  </tr>
+                <?php endforeach; endif; ?>
+              </tbody>
+            </table>
+          </div>
+        <?php endif; ?>
+
+        <?php elseif ($cbtab === 'services'):
+          $cbSvcs = $cbDb->query('SELECT * FROM services ORDER BY id ASC')->fetchAll();
+        ?>
+          <div class="bg-white rounded-2xl border border-slate-200 overflow-x-auto shadow-sm">
+            <table class="w-full text-sm text-left">
+              <thead class="bg-slate-50 border-b border-slate-200 text-xs uppercase text-slate-500">
+                <tr><th class="p-4">Service</th><th class="p-4">Description</th><th class="p-4">Status</th></tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                <?php foreach ($cbSvcs as $s): ?>
+                  <tr class="hover:bg-slate-50/60">
+                    <td class="p-4 font-semibold text-slate-900"><?= admin_escape((string) ($s['title'] ?? $s['name'] ?? '')) ?></td>
+                    <td class="p-4 text-xs text-slate-600"><?= admin_escape((string) ($s['description'] ?? $s['short_description'] ?? '')) ?></td>
+                    <td class="p-4 text-xs"><?= !empty($s['is_active']) ? '<span class="text-emerald-600 font-semibold">Active</span>' : '<span class="text-slate-400">Inactive</span>' ?></td>
+                  </tr>
+                <?php endforeach; ?>
+              </tbody>
+            </table>
+          </div>
+
+        <?php elseif ($cbtab === 'simulator'): ?>
+          <div class="grid lg:grid-cols-3 gap-6">
+            <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 shadow-sm flex flex-col h-[560px]">
+              <div class="px-5 py-3.5 border-b border-slate-200 flex items-center justify-between">
+                <div>
+                  <h3 class="font-semibold text-slate-900 text-sm">AI Chatbot Training &amp; Simulator</h3>
+                  <p class="text-xs text-slate-500">Test English, বাংলা, or Banglish responses in real time.</p>
+                </div>
+                <button type="button" onclick="simReset()" class="text-xs font-semibold text-slate-600 hover:text-slate-900 border border-slate-200 rounded-lg px-3 py-1.5 cursor-pointer">Clear Chat</button>
+              </div>
+              <div id="simMessages" class="flex-1 overflow-y-auto p-4 space-y-3 bg-slate-50/50">
+                <div class="max-w-[85%] bg-white border border-slate-200 rounded-2xl px-4 py-3 text-sm text-slate-700 shadow-sm">
+                  Hello! Welcome to TechAid Technology. Ask me anything in English, বাংলা, or Banglish to test my training.
+                </div>
+              </div>
+              <div class="px-4 py-2 border-t border-slate-100 flex flex-wrap gap-2 bg-white">
+                <button type="button" onclick="simQuick('What IT services do you offer?')" class="text-xs px-3 py-1.5 rounded-full border border-slate-200 hover:bg-slate-50 font-medium cursor-pointer">Services?</button>
+                <button type="button" onclick="simQuick('Amar office er jonno monthly IT AMC lagbe, 25 ta computer ache.')" class="text-xs px-3 py-1.5 rounded-full border border-slate-200 hover:bg-slate-50 font-medium cursor-pointer">AMC Inquiry (BN)</button>
+                <button type="button" onclick="simQuick('How much does CCTV installation cost?')" class="text-xs px-3 py-1.5 rounded-full border border-slate-200 hover:bg-slate-50 font-medium cursor-pointer">Pricing Question</button>
+                <button type="button" onclick="simQuick('Call me at 01711223344 for server setup')" class="text-xs px-3 py-1.5 rounded-full border border-slate-200 hover:bg-slate-50 font-medium cursor-pointer">Test Auto-Lead</button>
+              </div>
+              <form onsubmit="simSend(event)" class="p-3 border-t border-slate-200 flex gap-2 bg-white rounded-b-2xl">
+                <input id="simInput" type="text" placeholder="Ask anything in English, বাংলা, or Banglish..." class="flex-1 rounded-full border border-slate-300 px-4 py-2 text-sm focus:outline-none focus:border-sky-500">
+                <button type="submit" class="rounded-full bg-slate-900 hover:bg-slate-800 text-white px-5 py-2 text-sm font-semibold cursor-pointer">Send</button>
+              </form>
+            </div>
+
+            <div class="space-y-4">
+              <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm text-xs text-slate-600 space-y-2">
+                <h4 class="font-semibold text-slate-900 text-sm">Training Tips</h4>
+                <p>&bull; Test <strong>English, বাংলা, and Banglish</strong> queries.</p>
+                <p>&bull; Missing knowledge? Add it in <a href="?section=chatbot&cbtab=knowledge" class="text-sky-600 font-semibold hover:underline">Knowledge &amp; FAQs</a> and test again immediately.</p>
+                <p>&bull; Need to tune tone or switch API key? Go to <a href="?section=chatbot&cbtab=settings" class="text-sky-600 font-semibold hover:underline">API &amp; Settings</a>.</p>
+              </div>
+              <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+                <h4 class="font-semibold text-slate-900 text-sm mb-3">Last Turn Diagnostic Telemetry</h4>
+                <div class="grid grid-cols-2 gap-3 text-xs">
+                  <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+                    <div class="text-slate-400">Inference Latency</div>
+                    <div id="telLatency" class="font-bold text-slate-900 mt-0.5">—</div>
+                  </div>
+                  <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+                    <div class="text-slate-400">Model / Source</div>
+                    <div id="telModel" class="font-bold text-sky-700 mt-0.5 truncate">—</div>
+                  </div>
+                  <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+                    <div class="text-slate-400">Detected Language</div>
+                    <div id="telLang" class="font-bold text-slate-900 mt-0.5">—</div>
+                  </div>
+                  <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+                    <div class="text-slate-400">Buying Intent</div>
+                    <div id="telIntent" class="font-bold text-slate-900 mt-0.5">—</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <script>
+            const simHistory = [];
+            function simQuick(text) {
+              document.getElementById('simInput').value = text;
+              simSend(new Event('submit'));
+            }
+            function simReset() {
+              simHistory.length = 0;
+              document.getElementById('simMessages').innerHTML = '<div class="max-w-[85%] bg-white border border-slate-200 rounded-2xl px-4 py-3 text-sm text-slate-700 shadow-sm">Chat cleared. Ask anything to test.</div>';
+            }
+            async function simSend(e) {
+              e.preventDefault();
+              const inp = document.getElementById('simInput');
+              const msg = inp.value.trim();
+              if (!msg) return;
+              inp.value = '';
+              const box = document.getElementById('simMessages');
+              const uDiv = document.createElement('div');
+              uDiv.className = 'ml-auto max-w-[85%] bg-sky-600 text-white rounded-2xl px-4 py-2.5 text-sm shadow-sm';
+              uDiv.textContent = msg;
+              box.appendChild(uDiv);
+              box.scrollTop = box.scrollHeight;
+
+              const fd = new FormData();
+              fd.append('csrf', <?= json_encode($_SESSION['csrf']) ?>);
+              fd.append('action', 'chatbot_simulate');
+              fd.append('message', msg);
+              fd.append('history', JSON.stringify(simHistory));
+
+              try {
+                const res = await fetch('?section=chatbot&cbtab=simulator', { method: 'POST', body: fd });
+                const data = await res.json();
+                const bDiv = document.createElement('div');
+                bDiv.className = 'max-w-[85%] bg-white border border-slate-200 rounded-2xl px-4 py-3 text-sm text-slate-700 shadow-sm whitespace-pre-wrap';
+                if (data.ok) {
+                  bDiv.textContent = data.reply;
+                  simHistory.push({ sender: 'user', message: msg }, { sender: 'assistant', message: data.reply });
+                  if (data.telemetry) {
+                    document.getElementById('telLatency').textContent = (data.telemetry.latency_ms / 1000).toFixed(2) + ' s';
+                    document.getElementById('telModel').textContent = data.telemetry.model || '—';
+                    document.getElementById('telLang').textContent = data.telemetry.language || '—';
+                    document.getElementById('telIntent').textContent = data.telemetry.intent || '—';
+                  }
+                } else {
+                  bDiv.className += ' border-rose-200 bg-rose-50 text-rose-700';
+                  bDiv.textContent = data.error || 'Simulation failed.';
+                }
+                box.appendChild(bDiv);
+                box.scrollTop = box.scrollHeight;
+              } catch (err) {
+                alert('Network error during simulation.');
+              }
+            }
+          </script>
+
+        <?php elseif ($cbtab === 'knowledge'):
+          $kbList = $cbDb->query('SELECT * FROM knowledge_base ORDER BY id DESC LIMIT 100')->fetchAll();
+          $faqList = $cbDb->query('SELECT * FROM service_faqs ORDER BY id DESC LIMIT 100')->fetchAll();
+        ?>
+          <div class="grid lg:grid-cols-2 gap-6">
+            <div class="space-y-4">
+              <form method="post" class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+                <input type="hidden" name="csrf" value="<?= admin_escape($_SESSION['csrf']) ?>">
+                <input type="hidden" name="action" value="chatbot_add_kb">
+                <h3 class="font-semibold text-slate-900 text-sm">Add Knowledge Article</h3>
+                <div class="grid sm:grid-cols-2 gap-3">
+                  <input name="title" required placeholder="Title (e.g. Office AMC Policy)" class="rounded-xl border border-slate-300 px-3 py-2 text-sm">
+                  <input name="category" placeholder="Category (e.g. IT Support)" class="rounded-xl border border-slate-300 px-3 py-2 text-sm">
+                </div>
+                <textarea name="content" required rows="3" placeholder="Detailed knowledge content for the AI..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"></textarea>
+                <button type="submit" class="bg-sky-600 hover:bg-sky-700 text-white px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer">Add Knowledge</button>
+              </form>
+              <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+                <div class="px-4 py-3 border-b border-slate-200 font-semibold text-xs text-slate-700 uppercase">Knowledge Base (<?= count($kbList) ?>)</div>
+                <div class="divide-y divide-slate-100 max-h-80 overflow-y-auto">
+                  <?php foreach ($kbList as $kb): ?>
+                    <div class="p-4 flex items-start justify-between gap-3">
+                      <div>
+                        <div class="font-semibold text-sm text-slate-900"><?= admin_escape((string) $kb['title']) ?></div>
+                        <div class="text-xs text-slate-500 mt-0.5"><?= admin_escape((string) $kb['content']) ?></div>
+                      </div>
+                      <form method="post"><input type="hidden" name="csrf" value="<?= admin_escape($_SESSION['csrf']) ?>"><input type="hidden" name="action" value="chatbot_delete_kb"><input type="hidden" name="id" value="<?= (int) $kb['id'] ?>"><button class="text-rose-600 text-xs font-semibold hover:underline cursor-pointer">Delete</button></form>
+                    </div>
+                  <?php endforeach; ?>
+                  <?php if (empty($kbList)): ?><div class="p-4 text-xs text-slate-400 text-center">No knowledge articles yet.</div><?php endif; ?>
+                </div>
+              </div>
+            </div>
+
+            <div class="space-y-4">
+              <form method="post" class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+                <input type="hidden" name="csrf" value="<?= admin_escape($_SESSION['csrf']) ?>">
+                <input type="hidden" name="action" value="chatbot_add_faq">
+                <h3 class="font-semibold text-slate-900 text-sm">Add Service FAQ</h3>
+                <input name="question" required placeholder="Customer Question" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm">
+                <textarea name="answer" required rows="3" placeholder="Verified Answer" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"></textarea>
+                <button type="submit" class="bg-sky-600 hover:bg-sky-700 text-white px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer">Add FAQ</button>
+              </form>
+              <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+                <div class="px-4 py-3 border-b border-slate-200 font-semibold text-xs text-slate-700 uppercase">FAQs (<?= count($faqList) ?>)</div>
+                <div class="divide-y divide-slate-100 max-h-80 overflow-y-auto">
+                  <?php foreach ($faqList as $fq): ?>
+                    <div class="p-4 flex items-start justify-between gap-3">
+                      <div>
+                        <div class="font-semibold text-sm text-slate-900">Q: <?= admin_escape((string) $fq['question']) ?></div>
+                        <div class="text-xs text-slate-500 mt-0.5">A: <?= admin_escape((string) $fq['answer']) ?></div>
+                      </div>
+                      <form method="post"><input type="hidden" name="csrf" value="<?= admin_escape($_SESSION['csrf']) ?>"><input type="hidden" name="action" value="chatbot_delete_faq"><input type="hidden" name="id" value="<?= (int) $fq['id'] ?>"><button class="text-rose-600 text-xs font-semibold hover:underline cursor-pointer">Delete</button></form>
+                    </div>
+                  <?php endforeach; ?>
+                  <?php if (empty($faqList)): ?><div class="p-4 text-xs text-slate-400 text-center">No FAQs yet.</div><?php endif; ?>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        <?php elseif ($cbtab === 'settings'):
+          $cbSet = [];
+          foreach ($cbDb->query('SELECT setting_key, setting_value FROM chatbot_settings')->fetchAll() as $sr) {
+              $cbSet[(string) $sr['setting_key']] = (string) $sr['setting_value'];
+          }
+          $cbModel = $cbSet['gemini_model'] ?? 'gemini-3.5-flash-lite';
+          $cbEnabled = ($cbSet['chatbot_enabled'] ?? '1') !== '0';
+          $hasDbKey = !empty($cbSet['gemini_api_key']);
+        ?>
+          <div class="grid lg:grid-cols-2 gap-6">
+            <form method="post" class="bg-white p-6 rounded-2xl border border-slate-200 space-y-4 shadow-sm">
+              <input type="hidden" name="csrf" value="<?= admin_escape($_SESSION['csrf']) ?>">
+              <input type="hidden" name="action" value="chatbot_save_settings">
+              <h3 class="font-semibold text-slate-900 text-base">Gemini API &amp; Model Settings</h3>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Gemini API Key <?= $hasDbKey ? '<span class="text-emerald-600">(Saved in DB)</span>' : '<span class="text-slate-400">(Using .env fallback)</span>' ?></label>
+                <input name="gemini_api_key" type="password" autocomplete="new-password" placeholder="<?= $hasDbKey ? '•••••••• (leave blank to keep current key)' : 'Paste new Gemini API key to add/override' ?>" class="w-full border border-slate-300 rounded-xl px-3.5 py-2 text-sm">
+              </div>
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Gemini Model</label>
+                  <input name="gemini_model" list="geminiModelList" value="<?= admin_escape($cbModel) ?>" class="w-full border border-slate-300 rounded-xl px-3.5 py-2 text-sm">
+                  <datalist id="geminiModelList">
+                    <option value="gemini-3.5-flash-lite">
+                    <option value="gemini-3.5-flash">
+                    <option value="gemini-2.5-pro">
+                  </datalist>
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Temperature (0.0 - 1.5)</label>
+                  <input name="temperature" type="number" step="0.1" min="0" max="1.5" value="<?= admin_escape($cbSet['temperature'] ?? '0.4') ?>" class="w-full border border-slate-300 rounded-xl px-3.5 py-2 text-sm">
+                </div>
+              </div>
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Max Output Tokens</label>
+                  <input name="max_output_tokens" type="number" min="100" max="2048" value="<?= admin_escape($cbSet['max_output_tokens'] ?? '600') ?>" class="w-full border border-slate-300 rounded-xl px-3.5 py-2 text-sm">
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Request Timeout (sec)</label>
+                  <input name="request_timeout" type="number" min="5" max="60" value="<?= admin_escape($cbSet['request_timeout'] ?? '20') ?>" class="w-full border border-slate-300 rounded-xl px-3.5 py-2 text-sm">
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Custom Training / System Instructions</label>
+                <textarea name="system_instructions" rows="3" placeholder="Optional extra instructions for tone, greeting, or rules..." class="w-full border border-slate-300 rounded-xl px-3.5 py-2 text-sm"><?= admin_escape($cbSet['system_instructions'] ?? '') ?></textarea>
+              </div>
+              <label class="flex items-center gap-2 text-sm text-slate-700">
+                <input type="checkbox" name="chatbot_enabled" <?= $cbEnabled?'checked':'' ?>> Enable AI Chatbot Widget
+              </label>
+              <button class="bg-sky-600 hover:bg-sky-700 text-white px-5 py-2.5 rounded-xl text-sm font-semibold cursor-pointer">Save API &amp; Settings</button>
+            </form>
+
+            <form method="post" class="bg-white p-6 rounded-2xl border border-slate-200 space-y-4 shadow-sm h-fit">
+              <input type="hidden" name="csrf" value="<?= admin_escape($_SESSION['csrf']) ?>">
+              <input type="hidden" name="action" value="chatbot_test_api">
+              <h3 class="font-semibold text-slate-900 text-base">Test Gemini API Connection</h3>
+              <p class="text-xs text-slate-500">Verify that your configured Gemini API key and model respond properly.</p>
+              <button type="submit" class="bg-slate-900 hover:bg-slate-800 text-white px-5 py-2.5 rounded-xl text-sm font-semibold cursor-pointer">Test API Connection</button>
+            </form>
+          </div>
+        <?php endif; ?>
 
       <?php elseif ($section === 'change_password'): ?>
         <form method="post" class="bg-white rounded-2xl border border-slate-200 p-6 max-w-md space-y-4 shadow-sm">

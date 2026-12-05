@@ -71,4 +71,50 @@
       }
     })
     .catch(function () {});
+
+  fetch('content-api.php?type=all', { headers: { Accept: 'application/json' } })
+    .then(function (response) {
+      if (!response.ok) throw new Error('Settings unavailable');
+      return response.json();
+    })
+    .then(function (data) {
+      const settings = data && data.site_settings;
+      if (!settings || typeof settings !== 'object') return;
+      const socialMap = [
+        { key: 'social_facebook', label: 'Facebook', icon: 'fa-brands fa-facebook-f' },
+        { key: 'social_linkedin', label: 'LinkedIn', icon: 'fa-brands fa-linkedin-in' },
+        { key: 'social_youtube', label: 'YouTube', icon: 'fa-brands fa-youtube' },
+        { key: 'social_instagram', label: 'Instagram', icon: 'fa-brands fa-instagram' }
+      ];
+      const firstSocial = document.querySelector('footer a.social-icon');
+      const socialContainer = firstSocial ? firstSocial.parentElement : null;
+
+      socialMap.forEach(function (item) {
+        const hasKey = Object.prototype.hasOwnProperty.call(settings, item.key);
+        const url = typeof settings[item.key] === 'string' ? settings[item.key].trim() : '';
+        let anchor = document.querySelector('footer a[aria-label="' + item.label + '"]');
+        if (!url) {
+          if (hasKey && anchor) {
+            anchor.remove();
+          }
+          return;
+        }
+        if (!/^https?:\/\//i.test(url)) return;
+        if (!anchor && socialContainer) {
+          anchor = document.createElement('a');
+          anchor.setAttribute('target', '_blank');
+          anchor.setAttribute('rel', 'noopener noreferrer');
+          anchor.className = 'social-icon';
+          anchor.setAttribute('aria-label', item.label);
+          const iconEl = document.createElement('i');
+          iconEl.className = item.icon;
+          anchor.appendChild(iconEl);
+          socialContainer.appendChild(anchor);
+        }
+        if (anchor) {
+          anchor.href = url;
+        }
+      });
+    })
+    .catch(function () {});
 })();
