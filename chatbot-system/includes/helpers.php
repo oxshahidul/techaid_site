@@ -99,3 +99,46 @@ function chatbot_get_settings(PDO $pdo): array
     }
     return $defaults;
 }
+
+function chatbot_match_local_faq(string $message, string $lang): ?string
+{
+    $text = mb_strtolower(trim($message), 'UTF-8');
+    $isBn = ($lang === 'bn');
+
+    // 1. Greeting
+    if (preg_match('/^(hi|hello|hey|assalamu|salam|হ্যালো|হাই|সালাম|আসসালামু)/iu', $text) && mb_strlen($text, 'UTF-8') < 30) {
+        return $isBn
+            ? "স্বাগতম TechAid Technology-তে! আমি কীভাবে আপনাকে সাহায্য করতে পারি? আমাদের সার্ভিস বা এক্সপার্টের সাথে কথা বলতে চাইলে জানাতে পারেন।"
+            : "Hello! Welcome to TechAid Technology. How can I assist you today? Feel free to ask about our IT services or connect with an expert.";
+    }
+
+    // 2. Office Address / Location
+    if (preg_match('/(address|location|office|kothay|where|ঠিকানা|অফিস|কোথায়)/iu', $text)) {
+        return $isBn
+            ? "আমাদের অফিস: House 33, Road 5, Nikunja 2, Khilkhet 1229, Dhaka। সরাসরি কথা বলতে কল করুন +880 1620-903488 নম্বরে।"
+            : "Our office is located at House 33, Road 5, Nikunja 2, Khilkhet 1229, Dhaka. You can reach us at +880 1620-903488.";
+    }
+
+    // 3. Contact / Phone / Email / WhatsApp
+    if (preg_match('/(phone|number|contact|email|whatsapp|call|যোগাযোগ|নম্বর|ফোন|ইমেইল)/iu', $text) && !preg_match('/(01[3-9]\d{8}|@)/', $text)) {
+        return $isBn
+            ? "আমাদের সাথে যোগাযোগ করতে কল করুন +880 1620-903488 নম্বরে অথবা ইমেইল করুন contact24.techaid@gmail.com-এ। এছাড়া নিচের WhatsApp বাটনে ক্লিক করেও আমাদের এক্সপার্টের সাথে কথা বলতে পারেন।"
+            : "You can reach our team at +880 1620-903488 or email contact24.techaid@gmail.com. You can also click the WhatsApp button below to chat with an expert.";
+    }
+
+    // 4. Pricing / Cost / Quotation
+    if (preg_match('/(price|cost|charge|fee|rate|budget|quote|quotation|koto|taka|দাম|খরচ|কত|কোটেশন)/iu', $text)) {
+        return $isBn
+            ? "প্রতিটি প্রজেক্ট বা সার্ভিসের প্রয়োজন অনুযায়ী খরচ নির্ধারিত হয়। সঠিক কোটেশনের জন্য অনুগ্রহ করে আপনার ফোন নম্বর দিন অথবা +880 1620-903488 নম্বরে আমাদের এক্সপার্টের সাথে কথা বলুন।"
+            : "Pricing depends on your specific requirements. Please share your phone number or contact our expert at +880 1620-903488 for a tailored quotation.";
+    }
+
+    // 5. General Services List
+    if (preg_match('/^(what services|services|কি কি সার্ভিস|সার্ভিস|ki ki service)/iu', $text) || preg_match('/what services do you provide/i', $text)) {
+        return $isBn
+            ? "TechAid Technology-তে আমরা দিচ্ছি: IT Support & Helpdesk, Network Setup, Server Configuration, CCTV & Security, Website & App Development এবং Cloud & Data Backup। কোন সার্ভিসটি নিয়ে জানতে চান?"
+            : "TechAid Technology provides IT Support & Helpdesk, Network Setup, Server Configuration, CCTV & Security, Website & App Development, and Cloud & Data Backup. Which service would you like to explore?";
+    }
+
+    return null;
+}

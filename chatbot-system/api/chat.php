@@ -72,6 +72,25 @@ try {
         ? $languageMode
         : chatbot_detect_language($message);
 
+    // Check 10-message session cap
+    $cntStmt = $pdo->prepare("SELECT COUNT(*) FROM chat_messages WHERE session_id = ? AND sender = 'user'");
+    $cntStmt->execute([$sessionId]);
+    $userMsgCount = (int) $cntStmt->fetchColumn();
+    if ($userMsgCount > 10) {
+        $handoff = $targetLang === 'bn'
+            ? "আরও বিস্তারিত জানার জন্য অনুগ্রহ করে আমাদের এক্সপার্টের সাথে +880 1620-903488 নম্বরে অথবা নিচের WhatsApp বাটনে যোগাযোগ করুন।"
+            : "For more details, please contact our expert at +880 1620-903488 or use the WhatsApp button below.";
+        $pdo->prepare('INSERT INTO chat_messages (session_id, sender, message) VALUES (?, ?, ?)')->execute([$sessionId, 'assistant', $handoff]);
+        api_json(['ok' => true, 'session_id' => $sessionId, 'reply' => $handoff, 'detected_language' => $targetLang, 'source' => 'handoff']);
+    }
+
+    // Check local FAQ / Knowledge Base first (zero Gemini API call)
+    $localReply = chatbot_match_local_faq($message, $targetLang);
+    if ($localReply !== null) {
+        $pdo->prepare('INSERT INTO chat_messages (session_id, sender, message) VALUES (?, ?, ?)')->execute([$sessionId, 'assistant', $localReply]);
+        api_json(['ok' => true, 'session_id' => $sessionId, 'reply' => $localReply, 'detected_language' => $targetLang, 'source' => 'local_faq']);
+    }
+
     $ai = call_gemini_ai($pdo, $sessionId, $message, $history, [
         'language' => $targetLang,
         'service_context' => $serviceContext,
